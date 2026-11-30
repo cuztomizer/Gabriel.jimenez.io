@@ -445,7 +445,13 @@ section { padding: 4.25rem 0; }
   align-items: center;
 }
 #about h2 { max-width: 16em; }
-.about-copy .section-intro { margin-bottom: 0; max-width: 40rem; }
+.about-copy .section-intro { margin-bottom: 1rem; max-width: 40rem; }
+.about-copy p:not(.eyebrow):not(.section-intro) {
+  color: var(--muted);
+  max-width: 40rem;
+  margin: 0 0 1rem;
+}
+.about-copy p:last-child { margin-bottom: 0; }
 .about-photo { margin: 0; }
 .about-photo img {
   width: 100%;
