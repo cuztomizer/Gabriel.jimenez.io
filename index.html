@@ -16,12 +16,12 @@
   <meta property="og:image" content="https://gabrieljimenez.io/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Gabriel Antonio Jimenez, Applied AI Engineer. Agents, RAG, and full-stack products. 17 years, 12 apps, 3 on the App Store, 2 patents." />
+  <meta property="og:image:alt" content="Portrait of Gabriel Jimenez, Applied AI Engineer." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Gabriel Antonio Jimenez — Applied AI Engineer &amp; Inventor" />
   <meta name="twitter:description" content="Applied AI Engineer · Agents, RAG &amp; full-stack products. Agentic loops, retrieval pipelines, hooks, and LLM integration in production apps." />
   <meta name="twitter:image" content="https://gabrieljimenez.io/og-image.png" />
-  <meta name="twitter:image:alt" content="Gabriel Antonio Jimenez, Applied AI Engineer. Agents, RAG, and full-stack products. 17 years, 12 apps, 3 on the App Store, 2 patents." />
+  <meta name="twitter:image:alt" content="Portrait of Gabriel Jimenez, Applied AI Engineer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -41,6 +41,7 @@
           <li><a href="#patents">Patents</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#skills">Skills</a></li>
+          <li><a href="#about">About</a></li>
           <li><a class="nav-cta" href="#connect">Contact</a></li>
         </ul>
       </nav>
@@ -50,7 +51,22 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="wrap hero-copy">
+      <div class="wrap hero-grid">
+        <div class="hero-photo">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/profile/gabriel-jimenez.webp 800w, assets/profile/gabriel-jimenez-2x.webp 1600w"
+                    sizes="(max-width: 760px) 200px, (max-width: 980px) 240px, 320px" />
+            <img src="assets/profile/gabriel-jimenez.jpg"
+                 srcset="assets/profile/gabriel-jimenez.jpg 800w, assets/profile/gabriel-jimenez-2x.jpg 1600w"
+                 sizes="(max-width: 760px) 200px, (max-width: 980px) 240px, 320px"
+                 width="800" height="800"
+                 alt="Gabriel Jimenez"
+                 fetchpriority="high"
+                 decoding="async" />
+          </picture>
+        </div>
+        <div class="hero-copy">
         <p class="eyebrow">Applied AI Engineer · Agents, RAG &amp; full-stack products</p>
         <h1 id="hero-title">Gabriel Antonio Jimenez</h1>
         <p class="lede">
@@ -85,6 +101,7 @@
           <li>Local and open-weight LLMs (Qwen, gpt-oss)</li>
           <li>Obsidian second brain</li>
         </ul>
+        </div>
       </div>
     </section>
 
@@ -497,6 +514,36 @@
             </ul>
             <p class="note">Public GitHub: <a href="https://github.com/cuztomizer" rel="noopener noreferrer" target="_blank">github.com/cuztomizer</a>. Product work spans owned orgs with Java backends and TypeScript clients; private internals stay private.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-photo">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/profile/gabriel-jimenez-suit.webp 800w, assets/profile/gabriel-jimenez-suit-2x.webp 1024w"
+                    sizes="(max-width: 980px) 280px, 340px" />
+            <img src="assets/profile/gabriel-jimenez-suit.jpg"
+                 srcset="assets/profile/gabriel-jimenez-suit.jpg 800w, assets/profile/gabriel-jimenez-suit-2x.jpg 1024w"
+                 sizes="(max-width: 980px) 280px, 340px"
+                 width="800" height="800"
+                 alt="Gabriel Jimenez"
+                 loading="lazy"
+                 decoding="async" />
+          </picture>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">Hands-on applied AI engineering.</h2>
+          <p class="section-intro">
+            Applied AI engineer and full-stack product builder: agentic loops, RAG pipelines,
+            agent hooks, and LLM integration in production apps. Deepest in Java and Spring,
+            with Python, TypeScript, and React Native. Co-inventor of two granted U.S. patents.
+            17 years shipping production software.
+          </p>
         </div>
       </div>
     </section>
