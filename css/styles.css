@@ -334,6 +334,7 @@ section { padding: 4.25rem 0; }
 .product-card, .patent, .split .glass, .timeline li { padding: 1.25rem 1.25rem 1.1rem; transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease; }
 .product-card { padding: 0.75rem 0.75rem 1.05rem; }
 .product-body { padding: 0.85rem 0.45rem 0.15rem; }
+.product-card:not(:has(figure)) .product-body { padding: 1.15rem 1rem 1rem; }
 .device, .site-frame { margin: 0; }
 .device {
   width: min(168px, 46%);
