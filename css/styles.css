@@ -416,6 +416,24 @@ h2 {
   -webkit-background-clip: text; background-clip: text; color: transparent;
   padding-right: .04em;
 }
+/* On screens the name runs the full width of the column: on one row from a
+   540px-wide column up, as "Gabriel Antonio / Jimenez" below that. Each
+   divisor is the name's ink width in em (Mona Sans), so 100cqi / divisor
+   puts the first letter on the column's left edge and the last letter on
+   its right edge; the negative margins move the lines' clipping padding
+   out past the edges. Print keeps its own one-line name. */
+@media screen {
+  .hero__inner { container-type: inline-size; z-index: 1; }
+  .hero__title {
+    display: flex; flex-direction: column; align-items: flex-start;
+    margin-left: -.075em; font-size: calc(100cqi / 5.875);
+  }
+  .hero__line { flex: none; white-space: nowrap; }
+  @container (min-width: 540px) {
+    .hero__title { flex-direction: row; margin-right: -.04em; font-size: calc(100cqi / 10.285); }
+    .hero__line + .hero__line { margin-left: -.02em; }
+  }
+}
 .hero__identity {
   margin-top: clamp(12px, 2vh, 22px);
   font-family: var(--display);
@@ -432,7 +450,7 @@ h2 {
 /* Credentials table (graft from the Command Center concept) */
 .creds {
   display: grid; grid-template-columns: repeat(3, auto);
-  width: min(100%, 1000px); margin-top: clamp(16px, 2.6vh, 28px);
+  width: 100%; margin-top: clamp(16px, 2.6vh, 28px);
   text-align: left; border-radius: 18px;
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
@@ -448,9 +466,13 @@ h2 {
 
 .hero__stage {
   --lift: 110px;
+  /* The centre phone tilts and climbs up to ~40px above the stage's top edge
+     as the page scrolls and the pointer moves, so the stage starts that much
+     lower and the phones stay clear of the buttons. */
+  --rise: 40px;
   position: relative; pointer-events: none;
   height: calc(clamp(380px, 46vw, 640px) + var(--lift));
-  margin-top: calc(clamp(20px, 3vh, 44px) - var(--lift));
+  margin-top: calc(clamp(20px, 3vh, 44px) + var(--rise) - var(--lift));
   -webkit-mask-image: linear-gradient(180deg, #000 56%, transparent 97%);
   mask-image: linear-gradient(180deg, #000 56%, transparent 97%);
 }
@@ -1356,7 +1378,7 @@ h2 {
 @media (max-width: 899.98px) {
   body { font-size: 16px; }
 
-  .creds { grid-template-columns: 1fr 1fr; max-width: 560px; }
+  .creds { grid-template-columns: 1fr 1fr; }
   .creds > div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .creds > div::after { display: none; }
   .creds > div:nth-child(even)::after { display: block; content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 1px; background: var(--line); }
