@@ -1,600 +1,1767 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Gabriel Antonio Jimenez — Applied AI Engineer</title>
-  <meta name="description" content="Gabriel Antonio Jimenez is a hands-on AI engineer: agentic loops, RAG pipelines, agent hooks, and LLM integration in production apps, plus full-stack products. Java/Spring, Python, TypeScript, React Native." />
-  <meta name="author" content="Gabriel Antonio Jimenez" />
-  <meta name="theme-color" content="#070814" />
-  <link rel="canonical" href="https://gabrieljimenez.io/" />
-  <meta property="og:title" content="Gabriel Antonio Jimenez — Applied AI Engineer &amp; Inventor" />
-  <meta property="og:description" content="Applied AI Engineer · Agents, RAG &amp; full-stack products. Agentic loops, retrieval pipelines, hooks, and LLM integration in production apps." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gabrieljimenez.io/" />
-  <meta property="og:site_name" content="Gabriel Antonio Jimenez" />
-  <meta property="og:image" content="https://gabrieljimenez.io/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Portrait of Gabriel Jimenez, Applied AI Engineer." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Gabriel Antonio Jimenez — Applied AI Engineer &amp; Inventor" />
-  <meta name="twitter:description" content="Applied AI Engineer · Agents, RAG &amp; full-stack products. Agentic loops, retrieval pipelines, hooks, and LLM integration in production apps." />
-  <meta name="twitter:image" content="https://gabrieljimenez.io/og-image.png" />
-  <meta name="twitter:image:alt" content="Portrait of Gabriel Jimenez, Applied AI Engineer." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gabriel Antonio Jimenez · Engineering executive who still ships</title>
+  <meta name="description" content="Gabriel Antonio Jimenez is VP of Engineering at American Express and inventor on two granted U.S. patents. Independently, under Strategiz LLC, he builds and runs AI products end to end.">
+  <meta name="author" content="Gabriel Antonio Jimenez">
+  <meta name="theme-color" content="#04050b">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://gabrieljimenez.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gabrieljimenez.io/">
+  <meta property="og:title" content="Gabriel Antonio Jimenez · Engineering executive who still ships">
+  <meta property="og:description" content="VP of Engineering at American Express. Inventor on two U.S. patents. Independently, three iPhone apps on the App Store, seven production backends, and the identity and AI platform they share.">
+  <meta property="og:site_name" content="Gabriel Antonio Jimenez">
+  <meta property="og:image" content="https://gabrieljimenez.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portrait of Gabriel Jimenez, Applied AI Engineer.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gabriel Antonio Jimenez · Engineering executive who still ships">
+  <meta name="twitter:description" content="VP of Engineering at American Express. Inventor on two U.S. patents. Independently, three iPhone apps on the App Store, seven production backends, and the identity and AI platform they share.">
+  <meta name="twitter:image" content="https://gabrieljimenez.io/og-image.png">
+  <meta name="twitter:image:alt" content="Portrait of Gabriel Jimenez, Applied AI Engineer.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Inter:wght@400..700&amp;family=Mona+Sans:wdth,wght@75..125,200..900&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20261201">
+  <script>
+    /* Flag JS + motion preference before first paint so content never flashes. */
+    (function (d) {
+      var c = d.documentElement.classList;
+      c.remove('no-js'); c.add('js');
+      try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.innerHeight <= 1400) c.add('motion'); } catch (e) {}
+      /* Failsafe: if main.js never boots, drop motion so nothing stays hidden. */
+      setTimeout(function () { if (!window.__depthReady) c.remove('motion'); }, 3000);
+    })(document);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Gabriel Antonio Jimenez",
+    "url": "https://gabrieljimenez.io/",
+    "image": "https://gabrieljimenez.io/assets/profile/gabriel-jimenez.jpg",
+    "jobTitle": "Vice President of Engineering",
+    "worksFor": { "@type": "Organization", "name": "American Express" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Nova Southeastern University" },
+      { "@type": "CollegeOrUniversity", "name": "University of Florida" }
+    ],
+    "knowsLanguage": ["English", "Spanish"],
+    "knowsAbout": ["Software architecture", "Distributed systems", "CAP theorem", "Data architecture", "Distributed transactions", "Event-driven architecture", "CQRS", "Caching", "Performance tuning", "Concurrency", "API design", "API gateways", "Microservices", "Domain-driven design", "Mainframe modernization", "Design patterns", "SOLID principles", "Site reliability engineering", "Observability", "Identity and access management", "OAuth 2.0", "OpenID Connect", "Passkeys", "Cloud architecture", "AI engineering", "Large language models", "AI agents", "Model Context Protocol", "Context engineering", "Retrieval-augmented generation", "Vector search", "Embeddings", "Agent memory", "LLM evaluation", "LLM observability", "Model routing", "AI safety", "Prompt injection defense"],
+    "sameAs": [
+      "https://www.linkedin.com/in/gabe-a-jimenez/",
+      "https://github.com/cuztomizer",
+      "https://patents.justia.com/inventor/gabriel-a-jimenez"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip" href="#top">Skip to content</a>
-  <header class="site-nav">
-    <div class="wrap nav-bar">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">G</span> Gabriel Jimenez</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
-      <nav>
-        <ul class="nav-links" id="nav-menu">
+  <!-- Icon sprite (same-document refs work from file://) -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.25" y="5.75" width="17.5" height="12.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.75h7.5L19 8.25V20.25H7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.25 3.75v4.5H19M9.75 12.5h6.5M9.75 16h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v10.5m0 0-4.25-4.25M12 14.5l4.25-4.25M5 19.25h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="rgba(196, 228, 255,.85)"/></marker></defs>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Deep-space planes: far stars, near stars, grain. Pure decoration. -->
+  <div class="space" aria-hidden="true">
+    <div class="space__layer space__stars space__stars--far" data-speed="0.025" data-tile="347"></div>
+    <div class="space__layer space__stars space__stars--near" data-speed="0.07" data-tile="613"></div>
+    <div class="space__grain"></div>
+  </div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner wrap">
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true">GJ</span>
+        <span class="brand__name">Gabriel Jimenez</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav__bars" aria-hidden="true"><i></i><i></i></span>
+        <span class="nav__toggle-label">Menu</span>
+      </button>
+      <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#current-role">Current role</a></li>
           <li><a href="#ai">AI engineering</a></li>
           <li><a href="#products">Products</a></li>
-          <li><a href="#patents">Patents</a></li>
+          <li><a href="#platform">Platform</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a class="nav-cta" href="#connect">Contact</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
+        <button class="btn btn--glass btn--sm js-print js-only" type="button">
+          <svg aria-hidden="true"><use href="#i-dl"/></svg>Résumé
+        </button>
       </nav>
     </div>
+    <div class="nav__progress" aria-hidden="true"><span></span></div>
   </header>
 
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="wrap hero-grid">
-        <div class="hero-photo">
+  <!-- Depth gauge: a second, compact section index (desktop only) -->
+  <nav class="rail" aria-label="Page sections">
+    <p class="rail__readout" aria-hidden="true"><span class="rail__num">01</span><span class="rail__of">/14</span></p>
+    <ol>
+      <li><a href="#top"><span>Intro</span></a></li>
+      <li><a href="#about"><span>About</span></a></li>
+      <li><a href="#current-role"><span>Current role</span></a></li>
+      <li><a href="#patents"><span>Patents</span></a></li>
+      <li><a href="#independent"><span>Independent</span></a></li>
+      <li><a href="#ai"><span>AI engineering</span></a></li>
+      <li><a href="#products"><span>Products</span></a></li>
+      <li><a href="#platform"><span>Platform</span></a></li>
+      <li><a href="#experience"><span>Experience</span></a></li>
+      <li><a href="#architecture"><span>Architecture</span></a></li>
+      <li><a href="#recognition"><span>Recognition</span></a></li>
+      <li><a href="#education"><span>Education</span></a></li>
+      <li><a href="#beyond"><span>Beyond</span></a></li>
+      <li><a href="#contact"><span>Contact</span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+
+    <!-- ============================== 01 HERO ============================== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="aura" aria-hidden="true">
+        <i class="blob blob--drift" style="--x:14%;--y:16%;--s:58vw;--c:rgba(91, 108, 255,.52)" data-depth=".22"></i>
+        <i class="blob blob--drift" style="--x:88%;--y:30%;--s:52vw;--c:rgba(95, 227, 255,.30);--dur:26s" data-depth=".32"></i>
+        <i class="blob blob--drift" style="--x:52%;--y:92%;--s:70vw;--c:rgba(91, 108, 255,.18);--dur:30s" data-depth=".12"></i>
+      </div>
+      <div class="hero__rings" aria-hidden="true" data-depth=".28"><i></i><i></i><i></i></div>
+      <div class="bokeh" aria-hidden="true">
+        <i style="--x:9%;--y:58%;--s:46px" data-depth="-.45"></i>
+        <i style="--x:91%;--y:22%;--s:22px" data-depth="-.6"></i>
+        <i style="--x:80%;--y:70%;--s:64px;--c:rgba(125, 255, 194,.24)" data-depth="-.35"></i>
+        <i style="--x:18%;--y:16%;--s:14px" data-depth="-.7"></i>
+      </div>
+
+      <div class="wrap hero__inner">
+        <div class="portrait">
+          <span class="portrait__ring" aria-hidden="true"></span>
           <picture>
-            <source type="image/webp"
-                    srcset="assets/profile/gabriel-jimenez.webp 800w, assets/profile/gabriel-jimenez-2x.webp 1600w"
-                    sizes="(max-width: 760px) 200px, (max-width: 980px) 240px, 320px" />
-            <img src="assets/profile/gabriel-jimenez.jpg"
-                 srcset="assets/profile/gabriel-jimenez.jpg 800w, assets/profile/gabriel-jimenez-2x.jpg 1600w"
-                 sizes="(max-width: 760px) 200px, (max-width: 980px) 240px, 320px"
-                 width="800" height="800"
-                 alt="Gabriel Jimenez"
-                 fetchpriority="high"
-                 decoding="async" />
+            <source type="image/webp" srcset="assets/profile/gabriel-jimenez.webp">
+            <img src="assets/profile/gabriel-jimenez.jpg" width="800" height="800" alt="Gabriel Jimenez" decoding="async">
           </picture>
         </div>
-        <div class="hero-copy">
-        <p class="eyebrow">Applied AI Engineer · Agents, RAG &amp; full-stack products</p>
-        <h1 id="hero-title">Gabriel Antonio Jimenez</h1>
-        <p class="lede">
-          Hands-on AI engineering: agentic loops (multi-agent and tool-calling),
-          RAG pipelines, agent hooks and orchestration, and LLM integration in production apps.
-          Full-stack product builder on the same work — deepest in Java and Spring, with Python,
-          TypeScript, and React Native. Co-inventor of two granted U.S. patents.
-          17 years shipping production software.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/cuztomizer" rel="noopener noreferrer" target="_blank">GitHub</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/gabe-a-jimenez/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
-          <a class="btn btn-ghost" href="#connect">Contact</a>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line"><span class="w-wide">Gabriel</span> <span class="w-thin">Antonio</span></span>
+          <span class="hero__line"><span class="w-wide">Jimenez</span></span>
+        </h1>
+
+        <p class="hero__identity">Engineering executive who <em>still ships.</em></p>
+        <p class="hero__lede">He leads customer security at American Express. On his own, through Strategiz&nbsp;LLC, he builds AI products end to end: three iPhone apps on the App Store, seven production backends, and the identity and AI platform they&nbsp;share.</p>
+
+        <!-- Credentials at a glance -->
+        <dl class="creds glass" aria-label="Credentials at a glance">
+          <div><dt>Role</dt><dd>VP of Engineering, American Express</dd></div>
+          <div><dt>Founder</dt><dd>Strategiz LLC</dd></div>
+          <div><dt>Inventor</dt><dd>2 granted U.S. patents · 1 pending</dd></div>
+          <div><dt>Builder</dt><dd>8 mobile apps built · 3 live on the App Store</dd></div>
+          <div><dt>Since</dt><dd>2009 · from developer to VP</dd></div>
+          <div><dt>Speaks</dt><dd>English · <span lang="es">Español</span></dd></div>
+        </dl>
+
+        <div class="cta-row">
+          <a class="btn btn--primary" data-email href="https://www.linkedin.com/in/gabe-a-jimenez/" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-mail"/></svg><span data-email-label="Email">Contact via LinkedIn</span>
+          </a>
+          <a class="btn btn--glass" href="https://www.linkedin.com/in/gabe-a-jimenez/" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-in"/></svg>LinkedIn
+          </a>
+          <a class="btn btn--glass" href="https://github.com/cuztomizer" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub
+          </a>
+          <button class="btn btn--ghost js-print js-only" type="button">
+            <svg aria-hidden="true"><use href="#i-dl"/></svg>Download résumé
+          </button>
         </div>
-        <ul class="chips" aria-label="Working stack">
-          <li class="hot">Agentic loops</li>
-          <li class="hot">RAG pipelines</li>
-          <li class="hot">Agent hooks</li>
-          <li>Java / Spring</li>
-          <li>Python</li>
-          <li>TypeScript</li>
-          <li>React Native</li>
-          <li>Rust (experience)</li>
-        </ul>
-        <p class="stack-label">Technical skills</p>
-        <ul class="chips" aria-label="Technical skills">
-          <li>Agentic loops</li>
-          <li>MCP servers &amp; agent tool building</li>
-          <li>Agentic PDLC pipeline</li>
-          <li>RAG (pgvector, Qdrant)</li>
-          <li>Claude, Grok, OpenAI GPT &amp; Gemini APIs</li>
-          <li>Local and open-weight LLMs (Qwen, gpt-oss)</li>
-          <li>Obsidian second brain</li>
-        </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="metrics" aria-label="Career metrics">
-      <div class="wrap metric-grid">
-        <article class="glass reveal">
-          <strong>17</strong>
-          <span>Years engineering</span>
-        </article>
-        <article class="glass reveal">
-          <strong>12</strong>
-          <span>Mobile apps built</span>
-        </article>
-        <article class="glass reveal">
-          <strong>3</strong>
-          <span>Live on the App Store</span>
-        </article>
-        <article class="glass reveal">
-          <strong>2</strong>
-          <span>Granted U.S. patents</span>
-        </article>
-      </div>
-    </section>
-
-    <section id="ai">
-      <div class="wrap">
-        <p class="eyebrow">AI engineering</p>
-        <h2>Loops, RAG, hooks, and the models in the product.</h2>
-        <p class="section-intro">
-          Hands-on AI engineering inside shipped apps: multi-agent and tool-calling loops,
-          retrieval pipelines, agent hooks and orchestration, and LLM APIs in production.
-          The product examples below are the public ones already on this site.
+        <p class="print-only print-contact">
+          <span class="js-only"><span data-email-text></span> · </span>linkedin.com/in/gabe-a-jimenez · github.com/cuztomizer · gabrieljimenez.io
         </p>
-        <div class="ai-grid">
-          <article class="glass reveal">
-            <h3>Agentic loops &amp; orchestration</h3>
-            <p>
-              Multi-agent loops that plan, call tools, and come back with working output.
-              Tacticl is the public multi-agent system: a plain-language idea, plan approval, then working software.
-              Marketiz runs a brand’s marketing loop — strategy, content, and publishing — and waits for human approval before anything goes out.
-            </p>
-          </article>
-          <article class="glass reveal">
-            <h3>RAG / retrieval pipelines</h3>
-            <p>
-              Retrieval that puts the product’s own material in front of the model.
-              Ask Scout answers in plain English over Strategiz research.
-              travltime’s voice and text Q&amp;A keeps source links on the tour.
-              Years Ahead’s chat explains a saved plan and does not change it.
-            </p>
-          </article>
-          <article class="glass reveal">
-            <h3>Agent hooks &amp; tool calling</h3>
-            <p>
-              Hooks and tool calls inside those loops, so the model can act and then hand control back.
-              Tacticl’s build path runs from idea to plan approval to working software.
-              PointStax adds an optional Ask AI / voice concierge on top of the card math.
-            </p>
-          </article>
-          <article class="glass reveal">
-            <h3>LLM APIs &amp; prompt engineering</h3>
-            <p>
-              LLM integration in production apps, not a research bench.
-              Strategiz Ask Scout, PointStax Ask AI, Years Ahead’s explainer chat, and travltime’s narrated tours are the public examples.
-            </p>
-          </article>
-          <article class="glass reveal">
-            <h3>Many AI coding agents in parallel</h3>
-            <p>
-              Several coding agents working the same build.
-              Tacticl is the multi-agent software system on the public record: specialists take a plain-language idea through plan approval to working software.
-            </p>
-          </article>
-          <article class="glass reveal">
-            <h3>AI-assisted development</h3>
-            <p>
-              An AI-assisted development workflow used to ship the product portfolio,
-              including Strategiz and the other public apps.
-            </p>
-          </article>
-        </div>
+        <figure class="print-only print-qr">
+          <img src="assets/qr/portfolio-qr.svg" width="132" height="132" alt="QR code that opens gabrieljimenez.io">
+          <figcaption>gabrieljimenez.io</figcaption>
+        </figure>
       </div>
-    </section>
 
-    <section id="products">
-      <div class="wrap">
-        <p class="eyebrow">Applied AI products</p>
-        <h2>Shipped products, with Strategiz in front.</h2>
-        <p class="section-intro">
-          Self-built work across research, travel, rewards, marketing, and clinic operations.
-          12 mobile apps built. 3 live on the App Store: Strategiz, PointStax, and Years Ahead.
-          Status labels reflect what is public today.
-        </p>
-
-        <article class="feature glass reveal">
-          <div class="feature-copy">
-            <div class="pills">
-              <span class="pill live">App Store released</span>
-              <span class="pill live">Web live</span>
-              <span class="pill">Biggest product</span>
+      <div class="hero__stage" role="group" aria-label="His three apps live on the App Store">
+        <div class="fleet-wrap">
+          <div class="fleet">
+            <div class="phone phone--l">
+              <div class="phone__screen"><img src="assets/products/years-ahead.webp" width="720" height="1564" alt="Years Ahead app comparing a saved retirement plan with people the same age"></div>
             </div>
-            <h3>Strategiz — AI Market Signals</h3>
-            <p>
-              Investment <strong>research</strong> platform for self-directed investors — not a brokerage and not trade execution.
-              Type a ticker, get explainable AI buy/sell/hold signals with levels and risk notes; explore company relationship graphs;
-              run Scout screens and Ask Scout in plain English; track forecasts, earnings, and market pulse.
-              Substantial website plus released iOS app (Strategiz LLC).
-            </p>
-            <ul class="chips" aria-label="Strategiz stack">
-              <li class="hot">Python</li>
-              <li>TypeScript</li>
-              <li>React</li>
-              <li>AI signals</li>
-              <li>Network graph</li>
-              <li>Forecasts</li>
-              <li>Scout screens</li>
-              <li>Passkeys</li>
-            </ul>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="https://strategiz.ai/" rel="noopener noreferrer" target="_blank">strategiz.ai</a>
-              <a class="btn btn-ghost" href="https://apps.apple.com/us/app/strategiz-ai-market-signals/id6765961861" rel="noopener noreferrer" target="_blank">App Store</a>
+            <div class="phone phone--c">
+              <div class="phone__screen"><img class="crop" src="assets/screenshots/1-1-signal.webp" width="598" height="1300" alt="Strategiz app showing an explainable buy signal for NVDA with entry, stop and target levels" fetchpriority="high"></div>
+            </div>
+            <div class="phone phone--r">
+              <div class="phone__screen"><img src="assets/products/pointstax.webp" width="720" height="1564" alt="PointStax app recommending which card to use at a nearby merchant"></div>
             </div>
           </div>
-          <div class="shot-rail" aria-label="Official Strategiz App Store screenshots">
-            <img src="assets/screenshots/1-1-signal.webp" alt="Strategiz Signal tab showing AI buy signal with rationale and levels" width="390" height="844" loading="lazy" />
-            <img src="assets/screenshots/2-2-network.webp" alt="Strategiz Network relationship graph" width="390" height="844" loading="lazy" />
-            <img src="assets/screenshots/3-3-pulse.webp" alt="Strategiz Pulse global risk radar" width="390" height="844" loading="lazy" />
-            <img src="assets/screenshots/4-4-forecasts.webp" alt="Strategiz Forecasts cross-asset AI forecasts" width="390" height="844" loading="lazy" />
+        </div>
+        <div class="hero__floor" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============================== 02 ABOUT ============================== -->
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="aura" aria-hidden="true">
+        <i class="blob" style="--x:86%;--y:20%;--s:44vw;--c:rgba(91, 108, 255, .22)" data-depth=".2"></i>
+        <i class="blob" style="--x:8%;--y:78%;--s:38vw;--c:rgba(95, 227, 255, .12)" data-depth=".3"></i>
+      </div>
+      <div class="wrap">
+        <div class="about__grid">
+          <header class="sec-head about__head rv">
+            <p class="eyebrow"><span class="idx">02</span>About</p>
+            <h2 id="about-title"><span class="nowrap">Security-minded</span> executive. <span class="h-accent"><span class="nowrap">Hands-on</span> builder.</span></h2>
+            <figure class="about__photo">
+              <picture>
+                <source type="image/webp" srcset="assets/profile/gabriel-jimenez-suit.webp 800w, assets/profile/gabriel-jimenez-suit-2x.webp 1024w" sizes="(max-width: 1080px) 260px, 320px">
+                <img src="assets/profile/gabriel-jimenez-suit.jpg" srcset="assets/profile/gabriel-jimenez-suit.jpg 800w, assets/profile/gabriel-jimenez-suit-2x.jpg 1024w" sizes="(max-width: 1080px) 260px, 320px" width="800" height="800" alt="Gabriel Jimenez" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </header>
+          <div class="about__bio rv">
+            <p>Gabriel Jimenez is Vice President of Engineering at <strong>American Express</strong>, where he leads customer security for the entire organization. He oversees a <strong>$35M+ portfolio</strong> and more than <strong>150 engineers, product managers and designers</strong>. Every customer interaction is protected by systems he designed and architected.</p>
+            <p>Since joining American Express in 2009, he has grown from developer to Engineering Director and Staff Architect to VP, with deep expertise in secure fintech infrastructure, enterprise-scale security and cloud architecture. Along the way he led a mainframe modernization, built the Customer 360 Portal from scratch, created and open-sourced the Synapse framework, and co-invented <strong>two granted U.S. patents</strong>, with a third pending.</p>
+            <p>He founded <strong>Strategiz</strong> to bring institutional-grade security and AI-powered market research to individual investors, and he builds it hands-on. Through Strategiz&nbsp;LLC he launched three iPhone apps on the App Store in 16&nbsp;weeks, and he runs seven production backends on an identity and AI platform he designed and operates himself.</p>
+            <p>He is based in the Miami–Fort Lauderdale area.</p>
           </div>
-        </article>
-
-        <div class="card-grid">
-          <article class="glass product-card reveal">
-            <figure class="device">
-              <img src="assets/products/pointstax.webp" alt="Official PointStax App Store screenshot of the merchant map" width="720" height="1564" loading="lazy" />
-            </figure>
-            <div class="product-body">
-            <div class="pills"><span class="pill live">App Store released</span></div>
-            <h3>PointStax</h3>
-            <p>
-              Tells you which card to use at the merchant in front of you — with the arithmetic visible.
-              Optional Ask AI / voice concierge. No bank linking. Seller: Strategiz LLC.
-            </p>
-            <div class="links">
-              <a href="https://pointstax.ai" rel="noopener noreferrer" target="_blank">pointstax.ai</a>
-              <a href="https://apps.apple.com/us/app/pointstax/id6769947953" rel="noopener noreferrer" target="_blank">App Store</a>
-            </div>
-            </div>
-          </article>
-
-          <article class="glass product-card reveal">
-            <figure class="site-frame">
-              <img src="assets/products/travltime.webp" alt="travltime.ai homepage for narrated audio tours" width="1280" height="800" loading="lazy" />
-            </figure>
-            <div class="product-body">
-            <div class="pills"><span class="pill">TestFlight beta</span></div>
-            <h3>travltime</h3>
-            <p>
-              AI-crafted narrated audio walking tours from place search, with source links and voice/text Q&amp;A.
-              Private iPhone beta; public App Store release not yet available.
-            </p>
-            <div class="links">
-              <a href="https://travltime.ai" rel="noopener noreferrer" target="_blank">travltime.ai</a>
-            </div>
-            </div>
-          </article>
-
-          <article class="glass product-card reveal">
-            <figure class="device">
-              <img src="assets/products/years-ahead.webp" alt="Years Ahead App Store screenshot of the retirement plan" width="720" height="1564" loading="lazy" />
-            </figure>
-            <div class="product-body">
-              <div class="pills"><span class="pill live">Live on App Store</span></div>
-              <h3>Years Ahead</h3>
-              <p>
-                Private retirement projection app with on-device Monte Carlo engine and optional AI chat that explains
-                saved plans without changing them. No bank connection. Education, not advice.
-              </p>
-              <div class="links">
-                <a href="https://yearsahead.si" rel="noopener noreferrer" target="_blank">yearsahead.si</a>
-                <a href="https://apps.apple.com/us/app/years-ahead-retirement-plan/id6811512019" rel="noopener noreferrer" target="_blank">App Store</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="glass product-card reveal">
-            <figure class="site-frame">
-              <img src="assets/products/marketiz.webp" alt="marketiz.ai homepage for human-approved brand marketing" width="1280" height="800" loading="lazy" />
-            </figure>
-            <div class="product-body">
-            <div class="pills"><span class="pill">TestFlight beta</span></div>
-            <h3>Marketiz</h3>
-            <p>
-              AI that runs a brand’s marketing loop — strategy, content, and publishing — with human approval
-              before anything goes out. Early TestFlight; no public App Store listing found.
-            </p>
-            <div class="links">
-              <a href="https://marketiz.ai" rel="noopener noreferrer" target="_blank">marketiz.ai</a>
-            </div>
-            </div>
-          </article>
-
-          <article class="glass product-card reveal">
-            <figure class="site-frame">
-              <img src="assets/products/tacticl.webp" alt="tacticl.ai homepage for the multi-agent software builder" width="1280" height="800" loading="lazy" />
-            </figure>
-            <div class="product-body">
-            <div class="pills">
-              <span class="pill">Public project</span>
-              <span class="pill">TestFlight removed</span>
-            </div>
-            <h3>Tacticl</h3>
-            <p>
-              Multi-agent software-building system — plain-language idea to plan approval to working software.
-              Public repos under tacticl-ai; prior TestFlight build removed.
-            </p>
-            <div class="links">
-              <a href="https://tacticl.ai" rel="noopener noreferrer" target="_blank">tacticl.ai</a>
-              <a href="https://github.com/tacticl-ai" rel="noopener noreferrer" target="_blank">GitHub org</a>
-            </div>
-            </div>
-          </article>
-
-          <article class="glass product-card reveal">
-            <figure class="site-frame">
-              <img src="assets/products/dayfront.webp" alt="Public Dayfront prototype sign-in screen" width="1280" height="800" loading="lazy" />
-            </figure>
-            <div class="product-body">
-            <div class="pills"><span class="pill">In development</span></div>
-            <h3>Dayfront</h3>
-            <p>
-              Substantial dental practice app designed to replace the front-desk role.
-              Specific task automation scope still being documented; public domain ownership remains unconfirmed, so no product-domain link is published here. Public clickable prototype available on GitHub.
-            </p>
-            <div class="links">
-              <a href="https://github.com/dayfront/prototype" rel="noopener noreferrer" target="_blank">Prototype on GitHub</a>
-            </div>
-            </div>
-          </article>
         </div>
-      </div>
-    </section>
 
-    <section id="patents">
-      <div class="wrap">
-        <p class="eyebrow">Patents</p>
-        <h2>Two granted U.S. patents.</h2>
-        <p class="section-intro">
-          Issued patents naming Gabriel A. Jimenez as a co-inventor, assigned to
-          American Express Travel Related Services Company, Inc. Source:
-          <a href="https://patents.justia.com/inventor/gabriel-a-jimenez" rel="noopener noreferrer" target="_blank">Justia inventor record</a>.
-        </p>
-        <div class="patent-grid">
-          <article class="glass patent reveal">
-            <p class="patent-no">US 10,866,787</p>
-            <h3>Pluggable framework</h3>
-            <p>
-              Modular Java framework applications with independently scalable, deployable, and replaceable modules —
-              supporting multiple runtime versions and reuse across services.
-            </p>
-            <p class="meta-line">
-              <span>Filed Dec 21, 2018</span>
-              <span>Granted Dec 15, 2020</span>
-              <a href="https://patents.justia.com/inventor/gabriel-a-jimenez" rel="noopener noreferrer" target="_blank">View source</a>
-            </p>
-          </article>
-          <article class="glass patent reveal">
-            <p class="patent-no">US 10,038,682</p>
-            <h3>System and method for communicating between distributed applications and databases</h3>
-            <p>
-              JBoss/Java framework for hierarchical IMS database access through IMS Connect and Open Database Manager —
-              bridging distributed applications with mainframe data systems.
-            </p>
-            <p class="meta-line">
-              <span>Filed Oct 12, 2015</span>
-              <span>Granted Jul 31, 2018</span>
-              <a href="https://patents.justia.com/inventor/gabriel-a-jimenez" rel="noopener noreferrer" target="_blank">View source</a>
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <div class="wrap">
-        <p class="eyebrow">Experience</p>
-        <h2>American Express: 17 years, from developer to VP</h2>
-        <p class="section-intro">
-          Java, API and data-platform engineering at scale, from mainframe integration to a platform that handles 4B+ authorization requests a day. Now building applied AI products hands-on.
-        </p>
-        <h3 class="stack-label">Hands-on highlights</h3>
-        <ul class="highlights">
-          <li>Created and open-sourced <a href="https://github.com/americanexpress/synapse" rel="noopener noreferrer" target="_blank">Synapse</a>, lightweight Java/Spring framework modules for building APIs.</li>
-          <li>Built the company's first enterprise data-layer function wrapping a GraphQL backend, then delivered 16 Customer 360 and 17 third-party data gateway functions that powered 26 enterprise journeys.</li>
-          <li>Rebuilt customer search on Elasticsearch (full-text, fuzzy, typeahead).</li>
-          <li>Co-inventor on two granted U.S. patents: US 10,866,787 (pluggable framework) and US 10,038,682 (Java-to-IMS access via IMS Connect).</li>
-          <li>Delivered the first Java-to-mainframe two-phase commit, then the first REST API for WCC plus 7 more through Apigee.</li>
-        </ul>
-        <ol class="timeline">
-          <li class="glass reveal">
-            <p class="when">Jun 2022 – Present</p>
-            <h3>Vice President of Engineering</h3>
-            <p class="where">American Express · Customer Platform</p>
-            <p>
-              Own a platform of 1,000+ APIs that sits in front of 50,000+ APIs and handles 4B+ authorization requests a day. It runs across public cloud and on-prem: edge enforcement, serverless functions, and container-based integration for REST, SOAP and gRPC. It powers login, sign-up and step-up for 200 apps, including payment journeys, at 99.999% availability on a Tier 0 platform.
-            </p>
+        <h3 class="group-title values-title rv"><span class="mono-k">What I stand for</span></h3>
+        <ol class="values">
+          <li class="value glass rv">
+            <span class="value__n">01</span>
+            <h4>Secure by design.</h4>
+            <p>Identity is the front door: passkeys, and sessions kept in HttpOnly cookies. Years Ahead encrypts financial data field by field, and PointStax works without bank linking.</p>
           </li>
-          <li class="glass reveal">
-            <p class="when">Jun 2018 – Jun 2022</p>
-            <h3>Engineering Director &amp; Staff Architect</h3>
-            <p class="where">American Express · Customer 360 &amp; Risk</p>
-            <p>
-              Built Customer 360 Portal from scratch, Risk's first One App platform, and scaled it to 13,000+ users (Ed Gilligan Award, 2020). Created and open-sourced Synapse, rebuilt Customer Search on Elasticsearch and the Customer Activity Journal, re-architected the third-party data gateway as a federated platform, and designed a Customer Network Graph for real-time insight. Created a docs-as-code platform that keeps engineering documentation current from in-repo markdown. Led 5 platforms and founded the API Architecture Council.
-            </p>
+          <li class="value glass rv" style="--i:1">
+            <span class="value__n">02</span>
+            <h4>Models propose. Code decides.</h4>
+            <p>AI should show its work. The model explains; code computes and checks. Strategiz checks every number its AI cites, and Years Ahead&rsquo;s AI is never allowed to compute a result.</p>
           </li>
-          <li class="glass reveal">
-            <p class="when">Apr 2015 – Jun 2018</p>
-            <h3>Senior Engineer 1: Credit &amp; Collections (WCC)</h3>
-            <p class="where">American Express</p>
-            <p>
-              Built WCC's first distributed application and its distributed team from scratch, and led the mainframe modernization with 15+ engineers across Java and mainframe stacks. Decomposed a Java monolith into loosely coupled microservices and modules, pioneered innersource on that modularity, delivered WCC's first REST API plus 7 more through Apigee on OpenShift, architected a Red Hat Drools jBPM/BRMS solution, and prototyped a React UI for mainframe admin screens. Led American Express's move to CloudBees Jenkins and Atlassian tooling.
-            </p>
+          <li class="value glass rv" style="--i:2">
+            <span class="value__n">03</span>
+            <h4>People stay in charge.</h4>
+            <p>In Tacticl and Marketiz a person approves before anything merges or publishes. In Dayfront the AI proposes and a named person confirms.</p>
           </li>
-          <li class="glass reveal">
-            <p class="when">Feb 2011 – Apr 2015</p>
-            <h3>Lead Developer, Senior Developer, Developer</h3>
-            <p class="where">American Express</p>
-            <p>
-              Pioneered IMS Open Database / IMS Connect in Java and delivered the company's first Java-to-mainframe two-phase commit; the JBoss IMS Connect concept earned a Genius Medal. Architected and piloted a Java SOA infrastructure on z/OS, built three-tier Java EE middleware (XSLT, DB2 stored procedures, JDBC), and led five .NET and Java applications, including a move to the private-cloud JBoss reference architecture and a .NET move to Azure.
-            </p>
-          </li>
-          <li class="glass reveal">
-            <p class="when">Jul 2009 – Jan 2011</p>
-            <h3>Leadership Development Program</h3>
-            <p class="where">American Express · Weston, Florida</p>
-            <p>
-              Supported a mainframe rule decision engine (VB.NET GUI, three-tier SQL Server) used by 300+ global users. Chief programmer on two Demand Management savings, one about $75K a year.
-            </p>
-          </li>
-          <li class="glass reveal">
-            <p class="when">Aug 2008 – May 2009</p>
-            <h3>General Dynamics</h3>
-            <p class="where">University of Florida IPPD · St. Petersburg, Florida</p>
-            <p>
-              University of Florida IPPD industry project with General Dynamics: PLM and process planning with PTC Windchill and semi-generative CAD tooling.
-            </p>
+          <li class="value glass rv" style="--i:3">
+            <span class="value__n">04</span>
+            <h4>Build the foundation once.</h4>
+            <p>At American Express that meant a patented pluggable framework and Synapse. Today one identity and AI platform runs under every product I build, so each new one starts ahead.</p>
           </li>
         </ol>
-
-        <div class="split">
-          <article class="glass reveal">
-            <h3 class="label">Education</h3>
-            <h4>M.S., Computer Science – IT Management</h4>
-            <p>Nova Southeastern University · 2011–2018 · magna cum laude</p>
-            <h4>B.S., Computer Engineering</h4>
-            <p>University of Florida · 2004–2009 · cum laude · minor in Sales Engineering</p>
-          </article>
-          <article class="glass reveal">
-            <h3 class="label">Recognition</h3>
-            <h4>American Express Genius Medal Awards</h4>
-            <p>Platinum (Jan 2019, Jan 2018), Gold (Jan 2018), Genius Medal (Jan 2015) — indexed from public LinkedIn.</p>
-            <h4>Personal technical craft</h4>
-            <p>
-              Crypto enthusiast who previously built personal cryptocurrency mining rigs —
-              hands-on hardware curiosity, not a claim of blockchain protocol expertise or investment performance.
-            </p>
-          </article>
-        </div>
       </div>
     </section>
 
-    <section id="skills">
-      <div class="wrap">
-        <p class="eyebrow">Skills</p>
-        <h2>Deepest in Java and Spring. Fluent across the product stack.</h2>
-        <p class="section-intro">
-          Core strength is systems architecture and Java/Spring — application servers, concurrency,
-          three-tier design, and production databases — with strong working fluency across modern TypeScript stacks
-          and an AI-assisted development workflow. Not a claim of equal expert depth in every language.
-        </p>
-        <div class="split">
-          <article class="glass reveal">
-            <h3 class="label">Primary depth</h3>
-            <p>Where interviews and system design land hardest.</p>
-            <ul class="chips">
-              <li class="hot">Java</li>
-              <li class="hot">Spring / Spring Boot</li>
-              <li class="hot">System architecture</li>
-              <li class="hot">App servers</li>
-              <li class="hot">Thread pooling</li>
-              <li class="hot">3-tier architecture</li>
-              <li class="hot">Microservices</li>
-            </ul>
-            <p class="note">Also: reactive / functional patterns, FaaS, Jenkins/CD, and modernization from mainframe-adjacent middleware to private cloud / JBoss reference architectures.</p>
-          </article>
-          <article class="glass reveal">
-            <h3 class="label">Active product stack</h3>
-            <p>Used to ship current AI products and shared platform pieces.</p>
-            <ul class="chips">
-              <li class="hot">Python</li>
-              <li class="hot">TypeScript</li>
-              <li class="hot">React</li>
-              <li class="hot">React Native / Expo</li>
-              <li class="hot">Rust (experience)</li>
-              <li>PostgreSQL</li>
-              <li>MongoDB</li>
-              <li>Couchbase</li>
-              <li>Microsoft SQL Server</li>
-              <li>AI-assisted workflow</li>
-            </ul>
-            <p class="note">Public GitHub: <a href="https://github.com/cuztomizer" rel="noopener noreferrer" target="_blank">github.com/cuztomizer</a>. Product work spans owned orgs with Java backends and TypeScript clients; private internals stay private.</p>
-          </article>
-        </div>
+    <!-- ============================== 03 CURRENT ROLE ============================== -->
+    <section class="scale role section" id="current-role" aria-labelledby="role-title">
+      <div class="aura" aria-hidden="true">
+        <i class="blob" style="--x:86%;--y:8%;--s:46vw;--c:rgba(91, 108, 255,.24)" data-depth=".2"></i>
+        <i class="blob" style="--x:14%;--y:30%;--s:40vw;--c:rgba(95, 227, 255,.14)" data-depth=".3"></i>
+        <i class="blob" style="--x:72%;--y:66%;--s:60vw;--c:rgba(91, 108, 255,.32)" data-depth=".18"></i>
       </div>
-    </section>
 
+      <!-- The role and its scope (not pinned) -->
+      <div class="wrap role__intro">
+        <header class="sec-head role__head rv">
+          <p class="eyebrow"><span class="idx">03</span>Current role</p>
+          <h2 id="role-title">Vice President of Engineering, <span class="h-accent">Customer Platform.</span></h2>
+          <p class="role__meta"><span class="flow-dot" aria-hidden="true"></span><span><b>American Express</b> · Jun 2022 – present</span></p>
+        </header>
 
-    <section id="about" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <div class="about-photo">
-          <picture>
-            <source type="image/webp"
-                    srcset="assets/profile/gabriel-jimenez-suit.webp 800w, assets/profile/gabriel-jimenez-suit-2x.webp 1024w"
-                    sizes="(max-width: 980px) 280px, 340px" />
-            <img src="assets/profile/gabriel-jimenez-suit.jpg"
-                 srcset="assets/profile/gabriel-jimenez-suit.jpg 800w, assets/profile/gabriel-jimenez-suit-2x.jpg 1024w"
-                 sizes="(max-width: 980px) 280px, 340px"
-                 width="800" height="800"
-                 alt="Gabriel Jimenez"
-                 loading="lazy"
-                 decoding="async" />
-          </picture>
-        </div>
-        <div class="about-copy">
-          <p class="eyebrow">About</p>
-          <h2 id="about-title">Hands-on applied AI engineering.</h2>
-          <p class="section-intro">
-            Applied AI engineer and full-stack product builder: agentic loops, RAG pipelines,
-            agent hooks, and LLM integration in production apps. Deepest in Java and Spring,
-            with Python, TypeScript, and React Native. Co-inventor of two granted U.S. patents.
-            17 years shipping production software.
-          </p>
-          <p>
-            Founder &amp; CEO of <a href="https://strategiz.ai/" rel="noopener noreferrer" target="_blank">Strategiz</a>, built to bring institutional-grade market research tools and security to individual investors.
-            By day, a senior technology executive at a Fortune 100 company leading customer security, protecting every customer interaction with systems he designed and architected.
-          </p>
-        </div>
-      </div>
-    </section>
+        <ul class="role__lead">
+          <li class="tile tile--lead glass rv">
+            <p class="tile__num"><span class="pre">$</span><span data-count="35">35</span><span class="suf">M+</span></p>
+            <p class="tile__label">portfolio he manages</p>
+          </li>
+          <li class="tile tile--lead glass rv" style="--i:1">
+            <p class="tile__num"><span data-count="150">150</span><span class="suf">+</span></p>
+            <p class="tile__label">engineers, product managers and designers he oversees</p>
+            <div class="viz-users" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </li>
+        </ul>
 
-    <section id="connect">
-      <div class="wrap">
-        <p class="eyebrow">Contact</p>
-        <h2>Learn more about Gabriel.</h2>
-        <div class="contact">
-          <article class="glass reveal">
-            <h3 class="label">Get in touch</h3>
-            <p>
-              The best way to reach me is by email.
-              LinkedIn and GitHub are also here for professional contact and public engineering work.
-              No contact form on this site, and no resume file is published here.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="mailto:jimenez.gabe@gmail.com">jimenez.gabe@gmail.com</a>
-              <a class="btn btn-ghost" href="https://www.linkedin.com/in/gabe-a-jimenez/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
-              <a class="btn btn-ghost" href="https://github.com/cuztomizer" rel="noopener noreferrer" target="_blank">GitHub</a>
-              <a class="btn btn-ghost" href="https://patents.justia.com/inventor/gabriel-a-jimenez" rel="noopener noreferrer" target="_blank">Patents</a>
+        <ul class="role__plat">
+          <li class="tile tile--plat glass rv">
+            <p class="tile__num">4<span class="suf">B+</span></p>
+            <div class="tile__text">
+              <p class="tile__label">authorization requests a day</p>
+              <p class="tile__meta">≈&nbsp;46,000 every second, on average</p>
             </div>
-            <p class="note">
-              Positioning: hands-on applied AI engineer and full-stack product builder. Looking for coding IC roles
-              that value architecture and shipped product depth.
-            </p>
-          </article>
-          <aside class="qr-card reveal" id="qr-card">
-            <img id="qr-image" src="assets/qr/portfolio-qr.png" alt="QR code linking to gabrieljimenez.io" width="168" height="168" />
-            <strong>Scan to share</strong>
-            <p id="qr-caption">gabrieljimenez.io</p>
-          </aside>
+            <div class="viz-stream" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </li>
+          <li class="tile tile--plat glass rv" style="--i:1">
+            <p class="tile__num">99.999<span class="suf">%</span></p>
+            <div class="tile__text">
+              <p class="tile__label">availability on a Tier&nbsp;0 platform</p>
+            </div>
+            <div class="viz-ring" aria-hidden="true"><i></i></div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- The platform, pinned: three layers separate as you scroll -->
+      <div class="scene" data-scene="scale">
+        <div class="scene__sticky">
+          <div class="wrap scale__grid">
+            <div class="scale__copy rv">
+              <h3 id="scale-title">The front door for 200&nbsp;apps.</h3>
+              <p class="lede">The identity and API platform he runs at American&nbsp;Express.</p>
+              <ol class="layers">
+                <li><span class="layers__n">200 apps</span><span>login · sign-up · step-up · payments</span></li>
+                <li class="is-core"><span class="layers__n">1,000+ APIs</span><span>edge enforcement · serverless functions · container-based integration for REST, SOAP and gRPC</span></li>
+                <li><span class="layers__n">50,000+ APIs</span><span>behind it, across public cloud and on-prem</span></li>
+              </ol>
+            </div>
+
+            <div class="scale__visual" aria-hidden="true">
+              <div class="iso">
+                <div class="slab slab--estate">
+                  <span class="slab__print">API ESTATE</span>
+                  <span class="tag"><b>50,000+ APIs</b><small>public cloud + on-prem</small></span>
+                </div>
+                <div class="slab slab--core">
+                  <span class="slab__lanes"><i></i><i></i><i></i></span>
+                  <span class="slab__print">CUSTOMER PLATFORM</span>
+                  <span class="tag tag--core"><b>1,000+ APIs</b><small>edge · serverless · containers</small></span>
+                </div>
+                <div class="slab slab--apps">
+                  <span class="slab__print">200 APPS</span>
+                  <span class="tag"><b>200 apps</b><small>login · sign-up · step-up</small></span>
+                </div>
+                <span class="beam" style="--bx:30%;--by:38%"></span>
+                <span class="beam" style="--bx:52%;--by:56%;--delay:-.9s"></span>
+                <span class="beam" style="--bx:66%;--by:34%;--delay:-1.7s"></span>
+                <span class="beam" style="--bx:42%;--by:68%;--delay:-2.4s"></span>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============================== 04 PATENTS ============================== -->
+    <section class="patents section" id="patents" aria-labelledby="patents-title">
+      <div class="aura" aria-hidden="true">
+        <i class="blob" style="--x:24%;--y:40%;--s:50vw;--c:rgba(95, 227, 255,.18)" data-depth=".22"></i>
+        <i class="blob" style="--x:86%;--y:70%;--s:42vw;--c:rgba(91, 108, 255,.26)" data-depth=".3"></i>
+      </div>
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow"><span class="idx">04</span>Inventor</p>
+          <h2 id="patents-title">Two granted U.S.&nbsp;patents.</h2>
+          <p class="lede">Both assigned to American Express Travel Related Services Company,&nbsp;Inc. A third patent is pending.</p>
+        </header>
+
+        <div class="patent-grid">
+          <div class="px" data-depth="-.05">
+            <article class="patent glass rv">
+              <div class="patent__fig" aria-hidden="true">
+                <svg viewBox="0 0 320 170" role="presentation">
+                  <g class="fig-line">
+                    <rect x="22" y="78" width="276" height="20" rx="4"/>
+                    <rect x="34" y="22" width="66" height="38" rx="5"/>
+                    <rect x="127" y="22" width="66" height="38" rx="5"/>
+                    <rect x="220" y="8" width="66" height="38" rx="5" class="fig-dash"/>
+                    <path d="M67 60v18M160 60v18M253 46v32" />
+                    <rect x="58" y="116" width="66" height="34" rx="5"/>
+                    <rect x="64" y="122" width="66" height="34" rx="5" class="fig-ghost"/>
+                    <rect x="190" y="116" width="66" height="34" rx="5"/>
+                    <path d="M91 98v18M223 98v18"/>
+                    <path d="M296 27c12 0 14 22 2 30" class="fig-arrow" marker-end="url(#ah)"/>
+                  </g>
+                  <g class="fig-text">
+                    <text x="160" y="92" text-anchor="middle">FRAMEWORK CORE</text>
+                    <text x="67" y="45" text-anchor="middle">MODULE</text>
+                    <text x="160" y="45" text-anchor="middle">MODULE</text>
+                    <text x="253" y="31" text-anchor="middle">REPLACE</text>
+                    <text x="91" y="137" text-anchor="middle">SCALE ×N</text>
+                    <text x="223" y="137" text-anchor="middle">DEPLOY</text>
+                  </g>
+                </svg>
+                <span class="fig-label">Schematic</span>
+              </div>
+              <p class="patent__no">US 10,866,787</p>
+              <h3>Pluggable framework</h3>
+              <p class="patent__sum">A modular Java framework whose modules scale, deploy and get replaced independently.</p>
+              <div class="patent__dates">
+                <span><small>Filed</small>Dec 21, 2018</span>
+                <i aria-hidden="true"></i>
+                <span><small>Granted</small>Dec 15, 2020</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="px" data-depth=".05">
+            <article class="patent glass rv" style="--i:1">
+              <div class="patent__fig" aria-hidden="true">
+                <svg viewBox="0 0 320 170" role="presentation">
+                  <g class="fig-line">
+                    <rect x="10" y="62" width="72" height="44" rx="5"/>
+                    <path d="M82 84h26" class="fig-arrow" marker-end="url(#ah)"/>
+                    <rect x="108" y="30" width="86" height="36" rx="5"/>
+                    <rect x="108" y="102" width="86" height="36" rx="5"/>
+                    <path d="M151 66v36" class="fig-arrow" marker-end="url(#ah)"/>
+                    <path d="M194 120c26 0 32-60 52-71" class="fig-arrow" marker-end="url(#ah)"/>
+                    <circle cx="262" cy="40" r="11"/>
+                    <circle cx="238" cy="94" r="9"/>
+                    <circle cx="286" cy="94" r="9"/>
+                    <circle cx="222" cy="140" r="7"/>
+                    <circle cx="252" cy="140" r="7"/>
+                    <circle cx="286" cy="140" r="7"/>
+                    <path d="M256 50l-13 36M268 50l13 36M234 102l-9 31M241 103l8 30M286 103v30"/>
+                  </g>
+                  <g class="fig-text">
+                    <text x="46" y="82" text-anchor="middle">JAVA</text>
+                    <text x="46" y="94" text-anchor="middle">APP</text>
+                    <text x="151" y="51" text-anchor="middle">IMS CONNECT</text>
+                    <text x="151" y="117" text-anchor="middle">OPEN DATABASE</text>
+                    <text x="151" y="128" text-anchor="middle">MANAGER</text>
+                    <text x="262" y="18" text-anchor="middle">IMS DB</text>
+                  </g>
+                </svg>
+                <span class="fig-label">Schematic</span>
+              </div>
+              <p class="patent__no">US 10,038,682</p>
+              <h3>Communicating between distributed applications and databases</h3>
+              <p class="patent__sum">Java access to hierarchical IMS databases through IMS Connect and Open Database Manager.</p>
+              <div class="patent__dates">
+                <span><small>Filed</small>Oct 12, 2015</span>
+                <i aria-hidden="true"></i>
+                <span><small>Granted</small>Jul 31, 2018</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p class="patents__more rv">
+          <a class="link-arrow" href="https://patents.justia.com/inventor/gabriel-a-jimenez" target="_blank" rel="noopener">Read both patents on Justia<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== 05 INDEPENDENT ============================== -->
+    <section class="independent section" id="independent" aria-labelledby="independent-title">
+      <div class="aura" aria-hidden="true">
+        <i class="blob" style="--x:82%;--y:34%;--s:46vw;--c:rgba(91, 108, 255,.22)" data-depth=".2"></i>
+        <i class="blob" style="--x:12%;--y:82%;--s:40vw;--c:rgba(95, 227, 255,.16)" data-depth=".3"></i>
+      </div>
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow"><span class="idx">05</span>Independent · Strategiz LLC</p>
+          <h2 id="independent-title">His own work, in numbers.</h2>
+          <p class="lede">Outside work, he has built 1,500+ API endpoints and 24 gRPC methods across nine products and the identity and AI platform they share.</p>
+        </header>
+
+        <ul class="indie">
+          <li class="tile tile--indie glass rv">
+            <p class="tile__num"><span data-count="3">3</span></p>
+            <p class="tile__label">App Store launches in 16&nbsp;weeks</p>
+          </li>
+          <li class="tile tile--indie glass rv" style="--i:1">
+            <p class="tile__num"><span data-count="7">7</span></p>
+            <p class="tile__label">production backends live</p>
+          </li>
+          <li class="tile tile--indie glass rv" style="--i:2">
+            <p class="tile__num"><span class="pre">~</span><span data-count="14000">14,000</span></p>
+            <p class="tile__label">commits in the last 12&nbsp;months</p>
+          </li>
+          <li class="tile tile--indie glass rv" style="--i:3">
+            <p class="tile__num"><span class="pre">~</span><span data-count="54000">54,000</span></p>
+            <p class="tile__label">automated tests</p>
+          </li>
+          <li class="tile tile--indie glass rv" style="--i:4">
+            <p class="tile__num"><span data-count="1">1</span></p>
+            <p class="tile__label">identity + AI platform under every product</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== 06 AI ENGINEERING ============================== -->
+    <section class="ai xpz section" id="ai" aria-labelledby="ai-title">
+      <div class="aura" aria-hidden="true">
+        <i class="blob" style="--x:72%;--y:16%;--s:56vw;--c:rgba(91, 108, 255,.26)" data-depth=".24"></i>
+        <i class="blob" style="--x:12%;--y:52%;--s:44vw;--c:rgba(95, 227, 255,.13)" data-depth=".34"></i>
+        <i class="blob" style="--x:84%;--y:86%;--s:48vw;--c:rgba(91, 108, 255,.20)" data-depth=".2"></i>
+      </div>
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow"><span class="idx">06</span>AI engineering · independent work</p>
+          <h2 id="ai-title">How he builds <span class="h-accent">with&nbsp;AI.</span></h2>
+          <p class="lede">He designs, builds and runs AI systems end to end in his own products: the delivery loop, agents and tools, retrieval and memory, model routing, and the evals and guardrails around them.</p>
+        </header>
+
+        <div class="xp-group">
+          <h3 class="xp-group__t rv" id="ai-g1"><span class="mono-k">Build</span></h3>
+          <ul class="xp-rows" aria-labelledby="ai-g1">
+            <li class="xp-row glass rv xp-row--wide" id="ai-delivery">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">01</p>
+                <h4 class="xp-row__t">AI-native delivery lifecycle</h4>
+                <p class="xp-row__f">Idea to merged change, with agents doing the build.</p>
+              </div>
+              <div class="xp-row__body">
+                <ol class="xp-row__c xp-row__c--flow">
+                  <li>PRD with hi-fi mockups</li>
+                  <li>architecture doc</li>
+                  <li>implementation plans</li>
+                  <li>chunked execution</li>
+                  <li>learning loops</li>
+                  <li>hooks</li>
+                  <li>automated issue-to-fix lifecycle</li>
+                </ol>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> the product lifecycle as a durable workflow, from PRD to merge, with human approval gates and capped rework; an alert-to-fix loop capped at two attempts per alert.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in AI-native delivery lifecycle</span></summary>
+                <ul class="xp-list">
+                  <li>A PRD with hi-fi mockups as the source of truth</li>
+                  <li>A software architecture document (SAD) before any code</li>
+                  <li>Implementation plans cut into small, testable chunks</li>
+                  <li>Agents execute one chunk at a time, each checked against the plan</li>
+                  <li><b>Loops that learn</b>: lessons from each run go back into instructions, skills and checks</li>
+                  <li>Hooks that enforce policy before and after every tool call</li>
+                  <li>The whole lifecycle automated, through to issues taken and fixed automatically. An agent reproduces the issue, fixes it, runs the tests and opens a PR for review</li>
+                  <li><b>Spec-driven development</b>: change the spec, regenerate the code</li>
+                  <li>Short agent context files that point to deeper docs and ADRs</li>
+                  <li>Test-first agent loops, independent reviewer agents or second models, and human review of small diffs</li>
+                  <li><b>Agents in CI</b>: least-privilege tokens, read-only analysis kept apart from write jobs, PR and issue text treated as untrusted input</li>
+                  <li><b>Delivery metrics for agentic work</b>: cycle time, change-failure rate, review load, cost per merged change</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> Temporal, Docker, GitHub Actions, MCP</p>
+              </details>
+            </li>
+            <li class="xp-row glass rv" id="ai-harness" style="--i:1">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">02</p>
+                <h4 class="xp-row__t">Harness and context engineering</h4>
+                <p class="xp-row__f">Everything around the model, set up so it does its best work.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>Harness engineering</li>
+                  <li>context as an attention budget</li>
+                  <li>versioned, tested prompts</li>
+                  <li>sub-agents in clean context windows</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> agent workspaces assembled from boot instructions, human-approved lessons and the top 10 retrieved knowledge hits, with the code-generation prompt versioned in code.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 11 concepts<span class="vh"> in Harness and context engineering</span></summary>
+                <ul class="xp-list">
+                  <li><b>Harness engineering</b>: a harness that gets as close as possible to using the model smartly</li>
+                  <li><b>Context engineering</b>: the smallest set of high-signal tokens, with context treated as a limited attention budget</li>
+                  <li>Just-in-time context and agentic search (grep, glob, read) compared with pre-built indexes, and when to combine them</li>
+                  <li><b>Progressive disclosure</b>: skills, and deferred tool loading for large toolsets</li>
+                  <li><b>Long sessions</b>: compaction, context resets with structured hand-off notes, clearing stale tool results</li>
+                  <li>Sub-agents that explore in clean context windows and return condensed summaries</li>
+                  <li><b>Cache-aware prompt layout</b>: the stable system prompt and tools go first, changing content last</li>
+                  <li>Prompts as versioned, tested code; structured outputs with schema validation and repair loops</li>
+                  <li>Automatic prompt optimization against a metric</li>
+                  <li><b>Long-running harnesses</b>: a feature list, a progress log and git history; a planner, a generator and a separate, skeptical evaluator</li>
+                  <li><b>Position effects and context rot</b>: why long inputs lose facts in the middle</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> MCP, Docker, Qdrant</p>
+              </details>
+            </li>
+            <li class="xp-row glass rv" id="ai-agents" style="--i:2">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">03</p>
+                <h4 class="xp-row__t">Agents, tools and orchestration</h4>
+                <p class="xp-row__f">Agent loops that call tools, hand off work, wait for a person and survive a crash.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>Agentic loops with step and budget caps</li>
+                  <li>multi-agent orchestration</li>
+                  <li>MCP servers and tool building</li>
+                  <li>human approval gates</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> permission-checked MCP tools; a tool loop capped at 8 iterations that hands side effects to durable Temporal workflows.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in Agents, tools and orchestration</span></summary>
+                <ul class="xp-list">
+                  <li>Agentic loops that gather context, act, verify and repeat, with step and budget caps</li>
+                  <li>Tool calling and agent tool building</li>
+                  <li><b>Multi-agent orchestration</b>: orchestrator-workers, specialist agents, handoffs</li>
+                  <li><b>MCP servers</b>: tools, resources and prompts exposed to agent clients over a standard protocol</li>
+                  <li>Human approval gates on irreversible or high-impact actions</li>
+                  <li><b>Workflow patterns</b>: prompt chaining with gates, routing, parallelization, evaluator-optimizer; choosing a workflow or an agent</li>
+                  <li><b>Reasoning patterns</b>: ReAct, plan-and-execute (ReWOO, LLMCompiler), Reflexion and self-critique, tree search</li>
+                  <li><b>Tool design for models</b>: a few high-leverage tools, namespacing, token-efficient responses, errors the model can act on</li>
+                  <li>Code execution as the tool interface, so bulky intermediate data stays out of context</li>
+                  <li><b>Durable execution</b>: every model and tool step checkpointed, resume after a crash, approval waits that can last days</li>
+                  <li><b>When not to go multi-agent</b>: tightly coupled work, which includes most coding</li>
+                  <li><b>Interoperability</b>: agent-to-agent and agent-UI protocols, Agent Skills</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> MCP, Temporal, Docker</p>
+              </details>
+            </li>
+          </ul>
+        </div>
+
+        <div class="xp-group">
+          <h3 class="xp-group__t rv" id="ai-g2"><span class="mono-k">Know</span></h3>
+          <ul class="xp-rows" aria-labelledby="ai-g2">
+            <li class="xp-row glass rv" id="ai-retrieval">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">04</p>
+                <h4 class="xp-row__t">Retrieval and RAG</h4>
+                <p class="xp-row__f">The right facts in front of the model, under the caller’s permissions.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>GraphRAG and the wider RAG family</li>
+                  <li>dense, sparse and reranking retrieval models</li>
+                  <li>permission-aware retrieval</li>
+                  <li>grounding that abstains</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> RAG on Qdrant with overlapping chunks and tenant-scoped filters; BM25 over a point-in-time market wiki; a model that can only pick from verified candidates.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in Retrieval and RAG</span></summary>
+                <ul class="xp-list">
+                  <li><b>The RAG family</b>: naive, advanced and modular pipelines</li>
+                  <li><b>GraphRAG</b>: entity graph, community summaries, global, local and DRIFT search</li>
+                  <li><b>Other graph and hierarchical RAG</b>: knowledge-graph queries (Cypher, SPARQL), dual-level graph retrieval, personalized-PageRank retrieval, RAPTOR summary trees</li>
+                  <li><b>Agentic, corrective and adaptive RAG</b>: Self-RAG, CRAG, Adaptive-RAG, iterative retrieval (FLARE, IRCoT)</li>
+                  <li><b>Retrieval models</b>: dense bi-encoders, BM25 and learned sparse (SPLADE), cross-encoder and LLM rerankers, late interaction</li>
+                  <li>Hybrid search fused with reciprocal rank fusion; diversity (MMR) and context compression</li>
+                  <li><b>Query transformation</b>: rewriting, decomposition, HyDE, step-back, multi-query (RAG-Fusion), self-querying filters</li>
+                  <li><b>Ingestion</b>: layout-aware parsing; structure-aware, semantic, proposition and late chunking; parent-document and sentence-window retrieval; contextual retrieval; an index lifecycle with incremental updates, deletes and re-embedding</li>
+                  <li><b>Beyond text</b>: multimodal and page-image retrieval, text-to-SQL with schema linking, semantic-layer grounding</li>
+                  <li><b>Knowledge strategy</b>: choosing among RAG, long context, cache-augmented generation, fine-tuning and live tools</li>
+                  <li><b>Grounding</b>: passage-level citations, groundedness checks, abstaining when the context isn’t enough</li>
+                  <li><b>Permission-aware retrieval</b>: ACLs attached at indexing and enforced in the query from the caller’s identity; tenant isolation, where failures deny access; PII redacted before embedding</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> Qdrant, pgvector</p>
+              </details>
+            </li>
+            <li class="xp-row glass rv" id="ai-memory" style="--i:1">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">05</p>
+                <h4 class="xp-row__t">Embeddings, vector search and memory</h4>
+                <p class="xp-row__f">How meaning is stored, found again and remembered across sessions.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>Embedding model choice</li>
+                  <li>where vectors should live</li>
+                  <li>working, episodic, semantic and procedural memory</li>
+                  <li>persistence and knowledge stores</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> four swappable embedding providers; agent memory that survives restarts, carries summaries forward and feeds human-approved lessons into later runs.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in Embeddings, vector search and memory</span></summary>
+                <ul class="xp-list">
+                  <li><b>Embeddings</b>: model choice by task-level benchmark scores and tests on the product’s own data; asymmetric query and document encoding</li>
+                  <li><b>Vector databases, and where vectors should live</b>: inside Postgres, in a dedicated vector store or in a search engine</li>
+                  <li><b>Persistence and knowledge stores behind agents</b>: relational, graph, vector and file-based</li>
+                  <li><b>Types of memory</b>: working vs long-term; episodic, semantic and procedural</li>
+                  <li><b>Approximate-nearest-neighbor indexes</b>: HNSW, IVF, product quantization, disk-based indexes; recall-latency tuning</li>
+                  <li><b>Filtered vector search</b>: pre-filtering, post-filtering and filter-aware traversal</li>
+                  <li><b>Compression</b>: Matryoshka truncation, int8 and binary quantization, full-precision rescoring</li>
+                  <li><b>Embedding adaptation and migration</b>: synthetic queries, hard negatives, shadow indexes when the model changes</li>
+                  <li><b>Memory write policies</b>: extract, add, update, merge, delete, consolidate, forget</li>
+                  <li>Memory retrieval scored by recency, importance and relevance; virtual context paging</li>
+                  <li><b>Temporal knowledge-graph memory</b>: each fact records when it was true</li>
+                  <li><b>Memory safety</b>: poisoning, PII retention, per-user isolation, memories users can see and edit</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> Qdrant, pgvector, Ollama, MongoDB, Temporal</p>
+              </details>
+            </li>
+          </ul>
+        </div>
+
+        <div class="xp-group">
+          <h3 class="xp-group__t rv" id="ai-g3"><span class="mono-k">Run</span></h3>
+          <ul class="xp-rows" aria-labelledby="ai-g3">
+            <li class="xp-row glass rv xp-row--wide" id="ai-models">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">06</p>
+                <h4 class="xp-row__t">Models, routing, serving and cost</h4>
+                <p class="xp-row__f">The right model for each call, and failover when a provider breaks.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>Model families and self-hosted open weights</li>
+                  <li>model selection by eval</li>
+                  <li>routing and cascades</li>
+                  <li>token economics</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> an LLM gateway across Anthropic, OpenAI, Gemini, Grok and a self-hosted open-weight model, with failover by error status, daily caps, prompt caching and token-cost metrics.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in Models, routing, serving and cost</span></summary>
+                <ul class="xp-list">
+                  <li><b>Working across model families</b>: Claude, GPT, Gemini, Grok, plus self-hosted open-weight models (Qwen, gpt-oss)</li>
+                  <li><b>LLM gateway</b>: one API across providers, per-product failover, quotas and hard usage caps, cost attribution</li>
+                  <li>Model selection by eval, weighing quality against latency and cost, along with tool-use reliability, context length and data residency</li>
+                  <li><b>Routing and cascades</b>: rule-based, classifier-based and complexity-based routing; learned routers; a cheap model first, escalating on failure</li>
+                  <li><b>Reasoning models and test-time compute</b>: effort levels and thinking budgets, best-of-N, self-consistency</li>
+                  <li><b>Token economics</b>: prompt caching, batch APIs, output caps, cost per task as the unit metric</li>
+                  <li><b>Latency</b>: time to first token, inter-token latency, streaming, cancellation</li>
+                  <li><b>Provider outages and model retirement</b>: version pinning, fallbacks, migration evals</li>
+                  <li><b>Self-hosted inference</b>: continuous batching, paged KV cache, prefix caching, speculative decoding, FP8 and INT4 quantization</li>
+                  <li><b>Model adaptation</b>: when to fine-tune instead of prompting or retrieving; LoRA/QLoRA, DPO, reinforcement fine-tuning, distillation</li>
+                  <li><b>Classical ML pipelines</b>: feature engineering, residualized labels, multi-horizon gradient boosting (LightGBM), ensemble inference</li>
+                  <li><b>Voice agents</b>: a cascaded pipeline (speech-to-text, then the model, then text-to-speech) vs direct speech-to-speech; turn detection; barge-in</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> Claude, GPT, Gemini, Grok, Qwen, gpt-oss, Ollama, LightGBM, Python, gRPC</p>
+              </details>
+            </li>
+            <li class="xp-row glass rv" id="ai-evals" style="--i:1">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">07</p>
+                <h4 class="xp-row__t">Evaluation and observability</h4>
+                <p class="xp-row__f">Proving a change helps before it ships, and tracing every model call after.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>Eval-driven development</li>
+                  <li>LLM judges calibrated against human labels</li>
+                  <li>pass@k vs pass^k</li>
+                  <li>evals as release gates</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> an LLM judge trusted only after 80% agreement with hand-scored verdicts; deploy-blocking hallucination gates; a live LLM canary and token-cost metering per feature.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 10 concepts<span class="vh"> in Evaluation and observability</span></summary>
+                <ul class="xp-list">
+                  <li><b>Eval-driven development</b>: evals written with the feature, as its executable spec</li>
+                  <li><b>Error analysis first</b>: read traces, label failures, build a failure taxonomy, then write targeted evaluators</li>
+                  <li><b>Golden datasets</b>: versioned, with edge and adversarial cases, refreshed from production</li>
+                  <li><b>Graders</b>: code-based checks, LLM-as-judge calibrated against human labels, human review</li>
+                  <li><b>RAG metrics</b>: retrieval (recall@k, MRR, nDCG) measured apart from generation (faithfulness, citation precision)</li>
+                  <li><b>Agent evals</b>: repeated trials, with trajectory and end-state checks; pass@k vs pass^k; capability suites promoted to regression gates</li>
+                  <li>Evals in CI on every prompt, model, tool or retrieval change; online scoring; canary and shadow rollouts</li>
+                  <li>Tracing model calls, retrieval, tool calls and sub-agents as nested spans, following the GenAI semantic conventions</li>
+                  <li>Token, cost, latency and quality metrics per request, tenant and feature; drift, and provider model changes that arrive without notice</li>
+                  <li><b>Production data flywheel</b>: traces → annotations → datasets → evals → fixes; PII redacted in logged prompts</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> Prometheus, Grafana, Loki, Tempo, GitHub Actions, Python</p>
+              </details>
+            </li>
+            <li class="xp-row glass rv" id="ai-security" style="--i:2">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">08</p>
+                <h4 class="xp-row__t">AI security, safety and governance</h4>
+                <p class="xp-row__f">Model output treated as untrusted, and a person kept on the decisions that matter.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>Prompt injection and the lethal trifecta</li>
+                  <li>least-privilege tools</li>
+                  <li>sandboxed code execution</li>
+                  <li>approval for irreversible actions</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> coding agents in containers with all Linux capabilities dropped; LLM-written code run under Landlock, seccomp and resource limits.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in AI security, safety and governance</span></summary>
+                <ul class="xp-list">
+                  <li>OWASP Top 10 for LLM Applications (2025) and for Agentic Applications (2026)</li>
+                  <li>Direct and indirect prompt injection; the “lethal trifecta” of private data, untrusted content and an outbound channel</li>
+                  <li><b>Injection-resistant designs</b>: action-selector, plan-then-execute, dual LLM, code-then-execute with capability tracking, context minimization</li>
+                  <li><b>Output handling</b>: model output escaped and validated before it reaches SQL, a shell or rendered HTML</li>
+                  <li>Least-privilege tools, read-only defaults, approval for irreversible actions</li>
+                  <li><b>Sandboxed code execution</b>: isolation tiers from a microVM to a user-space kernel to a container; egress allowlists; credentials kept outside the sandbox</li>
+                  <li><b>Input and output guardrails</b>: injection and PII classifiers, schema and policy checks, measured false-positive rates</li>
+                  <li><b>Tool and MCP supply chain</b>: tool poisoning, rug pulls, confused deputies, no token passthrough; servers pinned and reviewed</li>
+                  <li><b>Agent identity</b>: on-behalf-of token exchange, short-lived proof-of-possession tokens, an audit trail for every action</li>
+                  <li><b>Unbounded consumption</b>: rate limits, token caps, recursion limits</li>
+                  <li><b>Red teaming</b>: manual and automated injection and jailbreak probing, adversarial test sets in CI</li>
+                  <li><b>Governance</b>: NIST AI RMF and its GenAI Profile; EU AI Act risk tiers and dates; ISO/IEC 42001; bank model risk management (SR 26-2)</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> Landlock, seccomp, Docker, MCP</p>
+              </details>
+            </li>
+          </ul>
+        </div>
+
+        <p class="xp-stamp rv"><time datetime="2026-11">Reviewed Nov 2026</time></p>
+      </div>
+    </section>
+
+    <!-- ============================== 07 PRODUCTS ============================== -->
+    <section class="products section" id="products" aria-labelledby="products-title">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow"><span class="idx">07</span>Products · Strategiz LLC</p>
+          <h2 id="products-title">Independent products, shipped.</h2>
+          <p class="lede">Built and run under Strategiz LLC, where he is Founder &amp; CEO. <b class="lede__stat">8 mobile apps built · 3 live on the App&nbsp;Store.</b></p>
+        </header>
+      </div>
+
+      <!-- Flagship: Strategiz, revealed like a launch keynote -->
+      <article class="flagship" id="p-strategiz" aria-labelledby="strategiz-title">
+        <div class="aura" aria-hidden="true">
+          <i class="blob" style="--x:50%;--y:42%;--s:64vw;--c:rgba(91, 108, 255,.20)" data-depth=".2"></i>
+          <i class="blob" style="--x:84%;--y:18%;--s:40vw;--c:rgba(95, 227, 255,.20)" data-depth=".32"></i>
+        </div>
+        <div class="scene" data-scene="strategiz">
+          <div class="scene__sticky">
+            <div class="wrap flagship__head">
+              <div class="flagship__name">
+                <p class="eyebrow eyebrow--violet">Flagship</p>
+                <h3 id="strategiz-title">Strategiz</h3>
+                <p class="flagship__sub">AI Market Signals</p>
+              </div>
+              <div class="flagship__pitch">
+                <p>Explainable buy, sell and hold research for self-directed investors, with levels and risk flags. A hallucination guard checks every indicator the model cites.</p>
+                <div class="flagship__meta">
+                  <span class="pill pill--live">Live on the App Store</span>
+                  <span class="pill pill--beta">Web platform invite-only</span>
+                  <a class="link-arrow" href="https://strategiz.ai/" target="_blank" rel="noopener">strategiz.ai<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                  <a class="link-arrow" href="https://apps.apple.com/us/app/strategiz-ai-market-signals/id6765961861" target="_blank" rel="noopener">App Store<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+                <p class="fine">Research, not investment advice.</p>
+              </div>
+            </div>
+
+            <div class="fan-stage">
+              <p class="fan__wordmark" aria-hidden="true">STRATEGIZ</p>
+              <div class="fan" role="list" aria-label="Strategiz app screens">
+                <div class="phone f-c" role="listitem">
+                  <div class="phone__screen"><img class="crop" src="assets/screenshots/1-1-signal.webp" width="598" height="1300" loading="lazy" decoding="async" alt="Signal screen: a buy call on NVDA with a plain-English rationale, entry, stop and target"></div>
+                </div>
+                <div class="phone f-l1" role="listitem">
+                  <div class="phone__screen"><img class="crop" src="assets/screenshots/2-2-network.webp" width="598" height="1300" loading="lazy" decoding="async" alt="Network screen: a relationship graph linking AAPL to suppliers, rivals and agencies"></div>
+                </div>
+                <div class="phone f-r1" role="listitem">
+                  <div class="phone__screen"><img class="crop" src="assets/screenshots/3-3-pulse.webp" width="598" height="1300" loading="lazy" decoding="async" alt="Pulse screen: market regime, AI insight and a global risk radar"></div>
+                </div>
+                <div class="phone f-l2" role="listitem">
+                  <div class="phone__screen"><img class="crop" src="assets/screenshots/4-4-forecasts.webp" width="598" height="1300" loading="lazy" decoding="async" alt="Forecasts screen: AI forecasts across assets and horizons"></div>
+                </div>
+                <div class="phone f-r2" role="listitem">
+                  <div class="phone__screen"><img class="crop crop--brand" src="assets/screenshots/5-5-brand.webp" width="598" height="1300" loading="lazy" decoding="async" alt="Strategiz launch screen: AI Market Intelligence, honest by design"></div>
+                </div>
+              </div>
+              <div class="fan__floor" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrap flagship__details">
+          <div class="detail glass rv">
+            <p class="mono-k">What it does</p>
+            <ul class="ticks">
+              <li>Explainable buy, sell and hold research with levels and risk flags</li>
+              <li>Ask Scout: a tool-calling agent limited to 6 tools. “The model chooses the screen, the data chooses the symbols.”</li>
+              <li>A Neo4j relationship graph built from SEC filings</li>
+              <li>Forecasts, earnings and market pulse</li>
+            </ul>
+          </div>
+          <div class="detail glass rv" style="--i:1">
+            <p class="mono-k">LightGBM ranking pipeline</p>
+            <ol class="ml-flow">
+              <li>Feature engineering</li>
+              <li>Residualized labeling</li>
+              <li>Multi-horizon LightGBM</li>
+              <li>Ensemble inference</li>
+            </ol>
+          </div>
+          <div class="detail glass rv" style="--i:2">
+            <p class="mono-k">Under the hood</p>
+            <p class="detail__big">176<small>modules</small></p>
+            <p class="detail__note">A Java 25 backend with ~18,000 tests. Users’ Python strategies run in a Landlock + seccomp sandbox.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Also live on the App Store -->
+      <div class="wrap">
+        <h3 class="group-title rv"><span class="mono-k">Also live on the App Store</span></h3>
+        <div class="duo">
+          <article class="app glass rv" id="p-pointstax" style="--glow:rgba(95, 227, 255,.32)">
+            <div class="app__device" data-scrub>
+              <div class="phone phone--sm">
+                <div class="phone__screen"><img src="assets/products/pointstax.webp" width="720" height="1564" loading="lazy" decoding="async" alt="PointStax map with the best card to use at the merchant nearby"></div>
+              </div>
+            </div>
+            <div class="app__body">
+              <h4>PointStax</h4>
+              <div class="pills"><span class="pill pill--live">Live on the App Store</span></div>
+              <p>Ranks the cards you already carry for the business you’re standing in, with the math shown. 231 cards from 31 issuers modeled, rotating categories included, plus an AI concierge by text or voice. No bank linking.</p>
+              <p class="links">
+                <a class="link-arrow" href="https://pointstax.ai" target="_blank" rel="noopener">pointstax.ai<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="link-arrow" href="https://apps.apple.com/us/app/pointstax/id6769947953" target="_blank" rel="noopener">App Store<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="app glass rv" id="p-yearsahead" style="--i:1;--glow:rgba(91, 108, 255,.34)">
+            <div class="app__device" data-scrub>
+              <div class="phone phone--sm">
+                <div class="phone__screen"><img src="assets/products/years-ahead.webp" width="720" height="1564" loading="lazy" decoding="async" alt="Years Ahead retirement projection with a comparison chart by age"></div>
+              </div>
+            </div>
+            <div class="app__body">
+              <h4>Years Ahead</h4>
+              <div class="pills"><span class="pill pill--live">Live on the App Store</span></div>
+              <p>A Monte Carlo retirement planner on a 10,000-path seeded engine. Its AI explains the results but is never allowed to compute them. AES-256-GCM field encryption, and first commit to App Store in 57&nbsp;days.</p>
+              <p class="fine">Education, not advice.</p>
+              <p class="links">
+                <a class="link-arrow" href="https://yearsahead.si" target="_blank" rel="noopener">yearsahead.si<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="link-arrow" href="https://apps.apple.com/us/app/years-ahead-retirement-plan/id6811512019" target="_blank" rel="noopener">App Store<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Beta, live web, building -->
+        <h3 class="group-title rv"><span class="mono-k">On the web, in TestFlight &amp; in development</span></h3>
+        <div class="beta">
+          <article class="beta__card rv" id="p-travltime" style="--glow:rgba(95, 227, 255,.32)">
+            <div class="browser-wrap" data-scrub>
+              <div class="browser">
+                <div class="browser__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="browser__url">travltime.ai</span></div>
+                <img src="assets/products/travltime.webp" width="1100" height="688" loading="lazy" decoding="async" alt="travltime landing page: every place has a story, meet your guide">
+              </div>
+            </div>
+            <div class="beta__body">
+              <div class="beta__title"><h4>travltime</h4></div>
+              <div class="pills"><span class="pill pill--beta">In TestFlight</span><span class="pill pill--live">Production API live</span></div>
+              <p>AI audio walking tours grounded in Wikipedia, Wikivoyage and OpenStreetMap. A place it can’t verify is left out, never invented. Reshape the tour by talking, with undo, over durable conversations on Temporal.</p>
+              <p class="links"><a class="link-arrow" href="https://travltime.ai" target="_blank" rel="noopener">travltime.ai<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+            </div>
+          </article>
+
+          <article class="beta__card rv" id="p-marketiz" style="--i:1;--glow:rgba(91, 108, 255,.34)">
+            <div class="browser-wrap" data-scrub>
+              <div class="browser">
+                <div class="browser__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="browser__url">marketiz.ai</span></div>
+                <img src="assets/products/marketiz.webp" width="1100" height="688" loading="lazy" decoding="async" alt="Marketiz landing page: your brand, marketed for you, with a post waiting for approval">
+              </div>
+            </div>
+            <div class="beta__body">
+              <div class="beta__title"><h4>Marketiz</h4></div>
+              <div class="pills"><span class="pill pill--live">Web app live</span><span class="pill pill--beta">iOS in TestFlight</span></div>
+              <p>Six AI personas run a brand’s marketing, and nothing publishes without the owner’s approval. Durable per-brand memory on Temporal; brand knowledge through RAG on Qdrant.</p>
+              <p class="links"><a class="link-arrow" href="https://marketiz.ai" target="_blank" rel="noopener">marketiz.ai<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+            </div>
+          </article>
+
+          <article class="beta__card rv" id="p-tacticl" style="--glow:rgba(125, 255, 194,.30)">
+            <div class="browser-wrap" data-scrub>
+              <div class="browser">
+                <div class="browser__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="browser__url">tacticl.ai</span></div>
+                <img src="assets/products/tacticl.webp" width="1100" height="688" loading="lazy" decoding="async" alt="Tacticl landing page: one person, any idea, a full team to build it">
+              </div>
+            </div>
+            <div class="beta__body">
+              <div class="beta__title"><h4>Tacticl</h4></div>
+              <div class="pills"><span class="pill pill--live">Web app live</span><span class="pill pill--beta">Reached TestFlight</span></div>
+              <p>Talk to an Analyst agent. Specialist agents (architect, coder, reviewer, security, tester…) each run in a sandboxed container, and people approve the plan and the merge.</p>
+              <p class="links"><a class="link-arrow" href="https://tacticl.ai" target="_blank" rel="noopener">tacticl.ai<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+            </div>
+          </article>
+
+          <article class="beta__card rv" id="p-dayfront" style="--i:1;--glow:rgba(91, 108, 255,.40)">
+            <div class="browser-wrap" data-scrub>
+              <div class="browser browser--light">
+                <div class="browser__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="browser__url">dayfront · prototype</span></div>
+                <img src="assets/products/dayfront.webp" width="1100" height="688" loading="lazy" decoding="async" alt="Dayfront prototype: a passkey sign-in screen for a dental practice front desk">
+              </div>
+            </div>
+            <div class="beta__body">
+              <div class="beta__title"><h4>Dayfront</h4></div>
+              <div class="pills"><span class="pill pill--dev">In development</span><span class="pill pill--dev">Public prototype (fictional data)</span></div>
+              <p>A voice-first front-desk OS for dental clinics, designed as a HIPAA business associate. AI proposes, a person confirms, one audited kernel writes. Hash-chained audit log, schema-per-tenant Postgres, ~13,700 tests in nine weeks.</p>
+              <p class="links"><a class="link-arrow" href="https://dayfront.github.io/prototype/" target="_blank" rel="noopener">Public prototype<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Prototypes & labs -->
+        <h3 class="group-title rv"><span class="mono-k">Prototypes &amp; labs</span></h3>
+        <ul class="more">
+          <li class="more__card glass rv" id="p-grupl">
+            <div class="glyph glyph--grupl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+            <h4>grupl</h4>
+            <div class="pills"><span class="pill pill--dev">In development</span></div>
+            <p>Group buying where nobody is charged until the group fills. A Stripe Connect marketplace.</p>
+          </li>
+          <li class="more__card glass rv" id="p-whernow" style="--i:1">
+            <div class="glyph glyph--whernow" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+            <h4>whernow</h4>
+            <div class="pills"><span class="pill pill--dev">Prototype</span></div>
+            <p>Up to three places verified open right now, or an honest “nowhere”. The model selects; it never authors.</p>
+          </li>
+          <li class="more__card glass rv" id="p-pips" style="--i:2">
+            <div class="glyph glyph--tutor" aria-hidden="true"><i>1</i><i>+</i><i>2</i><i>A</i><i>b</i></div>
+            <h4>Pip’s Table</h4>
+            <div class="pills"><span class="pill pill--dev">Prototype</span><span class="tag-labs">labs</span></div>
+            <p>A math and phonics tutor for 5–6 year olds that works out why a child got it wrong and teaches to that mistake.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== 08 PLATFORM ============================== -->
+    <section class="platform section" id="platform" aria-labelledby="platform-title">
+      <div class="aura" aria-hidden="true">
+        <i class="blob" style="--x:50%;--y:42%;--s:62vw;--c:rgba(91, 108, 255,.30)" data-depth=".2"></i>
+        <i class="blob" style="--x:90%;--y:84%;--s:40vw;--c:rgba(95, 227, 255,.18)" data-depth=".32"></i>
+      </div>
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow"><span class="idx">08</span>Platform · Cidadel</p>
+          <h2 id="platform-title">One platform under every&nbsp;product.</h2>
+          <p class="lede">Cidadel is the identity and AI platform he built and runs himself. One sign-in build serves 5 brands, 8 product codebases integrate it, and its LLM gateway carries every model call for six production products.</p>
+        </header>
+
+        <!-- System map -->
+        <figure class="map glass rv" aria-labelledby="map-cap">
+          <div class="map__bar" aria-hidden="true">
+            <span>Fig. 07 · System map</span>
+            <span>Cidadel + 10 products</span>
+          </div>
+          <div class="map__canvas">
+<!--SYSMAP-WIDE-->
+<svg class="sysmap sysmap--wide" viewBox="0 0 1100 550" role="group" aria-labelledby="mapw-t" focusable="false">
+<title id="mapw-t">System map: Cidadel, his identity and AI platform, connected to his ten products</title>
+<defs><linearGradient id="hubW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6cff"/><stop offset=".55" stop-color="#7c8cff"/><stop offset="1" stop-color="#5fe3ff"/></linearGradient><radialGradient id="hubShineW" cx=".28" cy="0" r=".95"><stop offset="0" stop-color="#ffffff" stop-opacity=".30"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
+<g class="m-routes" aria-hidden="true"><path class="route anim-draw" data-node="strategiz" d="M550 242 L550 124" style="--len:119.0;--d:0.55s"/><path class="route anim-draw" data-node="pointstax" d="M550 242 L550 184 L300 184 L290 174 L290 124" style="--len:373.1;--d:0.62s"/><path class="route anim-draw" data-node="yearsahead" d="M550 242 L550 184 L800 184 L810 174 L810 124" style="--len:373.1;--d:0.69s"/><path class="route anim-draw" data-node="travltime" d="M415 300 L330 300 L330 260 L320 250 L240 250" style="--len:220.1;--d:0.76s"/><path class="route anim-draw" data-node="tacticl" d="M685 300 L770 300 L770 260 L780 250 L860 250" style="--len:220.1;--d:0.83s"/><path class="route anim-draw" data-node="marketiz" d="M415 300 L330 300 L330 340 L320 350 L240 350" style="--len:220.1;--d:0.90s"/><path class="route anim-draw" data-node="dayfront" d="M685 300 L770 300 L770 340 L780 350 L860 350" style="--len:220.1;--d:0.97s"/><path class="route anim-draw" data-node="whernow" d="M550 358 L550 456" style="--len:99.0;--d:1.04s"/><path class="route anim-draw" data-node="grupl" d="M550 358 L550 407 L300 407 L290 417 L290 456" style="--len:353.1;--d:1.11s"/><path class="route anim-draw" data-node="pips" d="M550 358 L550 407 L800 407 L810 417 L810 456" style="--len:353.1;--d:1.18s"/></g>
+<g class="m-dots anim-fade" aria-hidden="true" style="--d:.5s"><circle cx="550" cy="184" r="3.2"/><circle cx="550" cy="407" r="3.2"/><circle cx="330" cy="300" r="3.2"/><circle cx="770" cy="300" r="3.2"/></g>
+<g class="m-notes" aria-hidden="true"><text class="m-note anim-fade" x="536" y="207" text-anchor="end" style="--d:1.05s">PASSKEYS · SOCIAL SIGN-IN · TOTP</text><text class="m-note anim-fade" x="536" y="223" text-anchor="end" style="--d:1.11s">PASETO v4 · HTTPONLY COOKIES</text><text class="m-note anim-fade" x="564" y="207" text-anchor="start" style="--d:1.17s">THE ARBITER · gRPC LLM GATEWAY</text><text class="m-note anim-fade" x="564" y="223" text-anchor="start" style="--d:1.23s">PER-PRODUCT FAILOVER · DAILY CAPS</text><text class="m-note anim-fade" x="536" y="380" text-anchor="end" style="--d:1.29s">ONE SIGN-IN BUILD · 5 BRANDS</text><text class="m-note anim-fade" x="536" y="396" text-anchor="end" style="--d:1.35s">JAVA 25 · SPRING BOOT 4</text><text class="m-note anim-fade" x="564" y="380" text-anchor="start" style="--d:1.41s">SELF-HOSTED ON HETZNER</text><text class="m-note anim-fade" x="564" y="396" text-anchor="start" style="--d:1.47s">$0 CI · SELF-HOSTED RUNNERS</text></g>
+<g class="m-packets" aria-hidden="true"></g>
+<g class="m-hub anim-fade" style="--d:.1s"><rect class="hub-halo" x="401" y="228" width="298" height="144" rx="30"/><rect class="hub-box" x="415" y="242" width="270" height="116" rx="20" fill="url(#hubW)"/><rect class="hub-shine" x="415" y="242" width="270" height="116" rx="20" fill="url(#hubShineW)"/><rect class="hub-pulse" x="415" y="242" width="270" height="116" rx="20"/><text class="hub-name hub-name--w" x="550" y="304" text-anchor="middle">CIDADEL</text><text class="hub-sub" x="550" y="330" text-anchor="middle">IDENTITY + AI PLATFORM</text></g>
+<g class="m-flag anim-fade" aria-hidden="true" style="--d:1.25s"><rect x="512" y="25" width="76" height="18" rx="9"/><text x="550" y="37.5" text-anchor="middle">FLAGSHIP</text></g>
+<g class="m-nodes"><a class="m-node m-node--live anim-fade m-node--flag" href="#p-strategiz" data-node="strategiz" aria-label="Strategiz: AI market signals, live on the App Store" style="--d:0.94s"><rect class="m-ping" x="445" y="52" width="210" height="72" rx="14"/><rect class="m-box" x="445" y="52" width="210" height="72" rx="14"/><text class="m-name" x="461" y="81">Strategiz</text><text class="m-sub" x="461" y="99">AI MARKET SIGNALS</text><circle class="m-st" cx="465" cy="111.5" r="3.6"/><text class="m-stx" x="476" y="115">LIVE ON THE APP STORE</text></a><a class="m-node m-node--live anim-fade" href="#p-pointstax" data-node="pointstax" aria-label="PointStax: which card to use, live on the App Store" style="--d:1.34s"><rect class="m-ping" x="185" y="52" width="210" height="72" rx="14"/><rect class="m-box" x="185" y="52" width="210" height="72" rx="14"/><text class="m-name" x="201" y="81">PointStax</text><text class="m-sub" x="201" y="99">WHICH CARD TO USE</text><circle class="m-st" cx="205" cy="111.5" r="3.6"/><text class="m-stx" x="216" y="115">LIVE ON THE APP STORE</text></a><a class="m-node m-node--live anim-fade" href="#p-yearsahead" data-node="yearsahead" aria-label="Years Ahead: retirement planner, live on the App Store" style="--d:1.41s"><rect class="m-ping" x="705" y="52" width="210" height="72" rx="14"/><rect class="m-box" x="705" y="52" width="210" height="72" rx="14"/><text class="m-name" x="721" y="81">Years Ahead</text><text class="m-sub" x="721" y="99">RETIREMENT PLANNER</text><circle class="m-st" cx="725" cy="111.5" r="3.6"/><text class="m-stx" x="736" y="115">LIVE ON THE APP STORE</text></a><a class="m-node m-node--beta anim-fade" href="#p-travltime" data-node="travltime" aria-label="travltime: AI audio tours, in TestFlight" style="--d:1.28s"><rect class="m-ping" x="40" y="214" width="200" height="72" rx="14"/><rect class="m-box" x="40" y="214" width="200" height="72" rx="14"/><text class="m-name" x="56" y="243">travltime</text><text class="m-sub" x="56" y="261">AI AUDIO TOURS</text><circle class="m-st" cx="60" cy="273.5" r="3.6"/><text class="m-stx" x="71" y="277">IN TESTFLIGHT</text></a><a class="m-node m-node--live anim-fade" href="#p-tacticl" data-node="tacticl" aria-label="Tacticl: multi-agent software builder, web app live" style="--d:1.35s"><rect class="m-ping" x="860" y="214" width="200" height="72" rx="14"/><rect class="m-box" x="860" y="214" width="200" height="72" rx="14"/><text class="m-name" x="876" y="243">Tacticl</text><text class="m-sub" x="876" y="261">MULTI-AGENT BUILDER</text><circle class="m-st" cx="880" cy="273.5" r="3.6"/><text class="m-stx" x="891" y="277">WEB APP LIVE</text></a><a class="m-node m-node--live anim-fade" href="#p-marketiz" data-node="marketiz" aria-label="Marketiz: AI marketing team, web app live" style="--d:1.42s"><rect class="m-ping" x="40" y="314" width="200" height="72" rx="14"/><rect class="m-box" x="40" y="314" width="200" height="72" rx="14"/><text class="m-name" x="56" y="343">Marketiz</text><text class="m-sub" x="56" y="361">AI MARKETING TEAM</text><circle class="m-st" cx="60" cy="373.5" r="3.6"/><text class="m-stx" x="71" y="377">WEB APP LIVE</text></a><a class="m-node m-node--dev anim-fade" href="#p-dayfront" data-node="dayfront" aria-label="Dayfront: voice front desk, in development" style="--d:1.49s"><rect class="m-ping" x="860" y="314" width="200" height="72" rx="14"/><rect class="m-box" x="860" y="314" width="200" height="72" rx="14"/><text class="m-name" x="876" y="343">Dayfront</text><text class="m-sub" x="876" y="361">VOICE FRONT DESK</text><circle class="m-st" cx="880" cy="373.5" r="3.6"/><text class="m-stx" x="891" y="377">IN DEVELOPMENT</text></a><a class="m-node m-node--dev anim-fade" href="#p-whernow" data-node="whernow" aria-label="whernow: places open right now, prototype" style="--d:1.41s"><rect class="m-ping" x="445" y="456" width="210" height="72" rx="14"/><rect class="m-box" x="445" y="456" width="210" height="72" rx="14"/><text class="m-name" x="461" y="485">whernow</text><text class="m-sub" x="461" y="503">OPEN RIGHT NOW</text><circle class="m-st" cx="465" cy="515.5" r="3.6"/><text class="m-stx" x="476" y="519">PROTOTYPE</text></a><a class="m-node m-node--dev anim-fade" href="#p-grupl" data-node="grupl" aria-label="grupl: group buying, in development" style="--d:1.80s"><rect class="m-ping" x="185" y="456" width="210" height="72" rx="14"/><rect class="m-box" x="185" y="456" width="210" height="72" rx="14"/><text class="m-name" x="201" y="485">grupl</text><text class="m-sub" x="201" y="503">GROUP BUYING</text><circle class="m-st" cx="205" cy="515.5" r="3.6"/><text class="m-stx" x="216" y="519">IN DEVELOPMENT</text></a><a class="m-node m-node--dev anim-fade" href="#p-pips" data-node="pips" aria-label="Pip’s Table: math and phonics tutor, prototype in labs" style="--d:1.87s"><rect class="m-ping" x="705" y="456" width="210" height="72" rx="14"/><rect class="m-box" x="705" y="456" width="210" height="72" rx="14"/><text class="m-name" x="721" y="485">Pip’s Table</text><text class="m-sub" x="721" y="503">MATH + PHONICS, 5–6</text><circle class="m-st" cx="725" cy="515.5" r="3.6"/><text class="m-stx" x="736" y="519">PROTOTYPE · LABS</text></a></g>
+</svg>
+<!--/SYSMAP-WIDE-->
+<!--SYSMAP-NARROW-->
+<svg class="sysmap sysmap--narrow" viewBox="0 0 360 526" role="group" aria-labelledby="mapn-t" focusable="false">
+<title id="mapn-t">System map: Cidadel, his identity and AI platform, connected to his ten products</title>
+<defs><linearGradient id="hubN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6cff"/><stop offset=".55" stop-color="#7c8cff"/><stop offset="1" stop-color="#5fe3ff"/></linearGradient><radialGradient id="hubShineN" cx=".28" cy="0" r=".95"><stop offset="0" stop-color="#ffffff" stop-opacity=".30"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
+<g class="m-routes" aria-hidden="true"><path class="route anim-draw" data-node="strategiz" d="M180 96 L180 152 L172 160" style="--len:68.3;--d:0.45s"/><path class="route anim-draw" data-node="pointstax" d="M180 96 L180 152 L188 160" style="--len:68.3;--d:0.45s"/><path class="route anim-draw" data-node="yearsahead" d="M180 96 L180 232 L172 240" style="--len:148.3;--d:0.57s"/><path class="route anim-draw" data-node="travltime" d="M180 96 L180 232 L188 240" style="--len:148.3;--d:0.57s"/><path class="route anim-draw" data-node="marketiz" d="M180 96 L180 312 L172 320" style="--len:228.3;--d:0.69s"/><path class="route anim-draw" data-node="tacticl" d="M180 96 L180 312 L188 320" style="--len:228.3;--d:0.69s"/><path class="route anim-draw" data-node="dayfront" d="M180 96 L180 392 L172 400" style="--len:308.3;--d:0.81s"/><path class="route anim-draw" data-node="grupl" d="M180 96 L180 392 L188 400" style="--len:308.3;--d:0.81s"/><path class="route anim-draw" data-node="whernow" d="M180 96 L180 472 L172 480" style="--len:388.3;--d:0.93s"/><path class="route anim-draw" data-node="pips" d="M180 96 L180 472 L188 480" style="--len:388.3;--d:0.93s"/></g>
+<g class="m-dots anim-fade" aria-hidden="true" style="--d:.45s"><circle cx="180" cy="152" r="2.8"/><circle cx="180" cy="232" r="2.8"/><circle cx="180" cy="312" r="2.8"/><circle cx="180" cy="392" r="2.8"/><circle cx="180" cy="472" r="2.8"/></g>
+<g class="m-packets" aria-hidden="true"></g>
+<g class="m-hub anim-fade" style="--d:.1s"><rect class="hub-halo" x="20" y="4" width="320" height="100" rx="24"/><rect class="hub-box" x="30" y="12" width="300" height="84" rx="16" fill="url(#hubN)"/><rect class="hub-shine" x="30" y="12" width="300" height="84" rx="16" fill="url(#hubShineN)"/><rect class="hub-pulse" x="30" y="12" width="300" height="84" rx="16"/><text class="hub-name hub-name--n" x="180" y="58" text-anchor="middle">CIDADEL</text><text class="hub-sub" x="180" y="80" text-anchor="middle">IDENTITY + AI PLATFORM</text></g>
+<g class="m-nodes"><a class="m-node m-node--live anim-fade m-node--flag" href="#p-strategiz" data-node="strategiz" aria-label="Strategiz: AI market signals, live on the App Store" style="--d:0.78s"><rect class="m-ping" x="6" y="128" width="166" height="64" rx="11"/><rect class="m-box" x="6" y="128" width="166" height="64" rx="11"/><text class="m-name" x="17" y="152">Strategiz</text><text class="m-sub" x="17" y="168">AI MARKET SIGNALS</text><circle class="m-st" cx="21" cy="180" r="3"/><text class="m-stx" x="30" y="183">LIVE ON THE APP STORE</text></a><a class="m-node m-node--live anim-fade" href="#p-pointstax" data-node="pointstax" aria-label="PointStax: which card to use, live on the App Store" style="--d:0.78s"><rect class="m-ping" x="188" y="128" width="166" height="64" rx="11"/><rect class="m-box" x="188" y="128" width="166" height="64" rx="11"/><text class="m-name" x="199" y="152">PointStax</text><text class="m-sub" x="199" y="168">WHICH CARD TO USE</text><circle class="m-st" cx="203" cy="180" r="3"/><text class="m-stx" x="212" y="183">LIVE ON THE APP STORE</text></a><a class="m-node m-node--live anim-fade" href="#p-yearsahead" data-node="yearsahead" aria-label="Years Ahead: retirement planner, live on the App Store" style="--d:1.00s"><rect class="m-ping" x="6" y="208" width="166" height="64" rx="11"/><rect class="m-box" x="6" y="208" width="166" height="64" rx="11"/><text class="m-name" x="17" y="232">Years Ahead</text><text class="m-sub" x="17" y="248">RETIREMENT PLANNER</text><circle class="m-st" cx="21" cy="260" r="3"/><text class="m-stx" x="30" y="263">LIVE ON THE APP STORE</text></a><a class="m-node m-node--beta anim-fade" href="#p-travltime" data-node="travltime" aria-label="travltime: AI audio tours, in TestFlight" style="--d:1.00s"><rect class="m-ping" x="188" y="208" width="166" height="64" rx="11"/><rect class="m-box" x="188" y="208" width="166" height="64" rx="11"/><text class="m-name" x="199" y="232">travltime</text><text class="m-sub" x="199" y="248">AI AUDIO TOURS</text><circle class="m-st" cx="203" cy="260" r="3"/><text class="m-stx" x="212" y="263">IN TESTFLIGHT</text></a><a class="m-node m-node--live anim-fade" href="#p-marketiz" data-node="marketiz" aria-label="Marketiz: AI marketing team, web app live" style="--d:1.22s"><rect class="m-ping" x="6" y="288" width="166" height="64" rx="11"/><rect class="m-box" x="6" y="288" width="166" height="64" rx="11"/><text class="m-name" x="17" y="312">Marketiz</text><text class="m-sub" x="17" y="328">AI MARKETING TEAM</text><circle class="m-st" cx="21" cy="340" r="3"/><text class="m-stx" x="30" y="343">WEB APP LIVE</text></a><a class="m-node m-node--live anim-fade" href="#p-tacticl" data-node="tacticl" aria-label="Tacticl: multi-agent software builder, web app live" style="--d:1.22s"><rect class="m-ping" x="188" y="288" width="166" height="64" rx="11"/><rect class="m-box" x="188" y="288" width="166" height="64" rx="11"/><text class="m-name" x="199" y="312">Tacticl</text><text class="m-sub" x="199" y="328">MULTI-AGENT BUILDER</text><circle class="m-st" cx="203" cy="340" r="3"/><text class="m-stx" x="212" y="343">WEB APP LIVE</text></a><a class="m-node m-node--dev anim-fade" href="#p-dayfront" data-node="dayfront" aria-label="Dayfront: voice front desk, in development" style="--d:1.44s"><rect class="m-ping" x="6" y="368" width="166" height="64" rx="11"/><rect class="m-box" x="6" y="368" width="166" height="64" rx="11"/><text class="m-name" x="17" y="392">Dayfront</text><text class="m-sub" x="17" y="408">VOICE FRONT DESK</text><circle class="m-st" cx="21" cy="420" r="3"/><text class="m-stx" x="30" y="423">IN DEVELOPMENT</text></a><a class="m-node m-node--dev anim-fade" href="#p-grupl" data-node="grupl" aria-label="grupl: group buying, in development" style="--d:1.44s"><rect class="m-ping" x="188" y="368" width="166" height="64" rx="11"/><rect class="m-box" x="188" y="368" width="166" height="64" rx="11"/><text class="m-name" x="199" y="392">grupl</text><text class="m-sub" x="199" y="408">GROUP BUYING</text><circle class="m-st" cx="203" cy="420" r="3"/><text class="m-stx" x="212" y="423">IN DEVELOPMENT</text></a><a class="m-node m-node--dev anim-fade" href="#p-whernow" data-node="whernow" aria-label="whernow: places open right now, prototype" style="--d:1.67s"><rect class="m-ping" x="6" y="448" width="166" height="64" rx="11"/><rect class="m-box" x="6" y="448" width="166" height="64" rx="11"/><text class="m-name" x="17" y="472">whernow</text><text class="m-sub" x="17" y="488">OPEN RIGHT NOW</text><circle class="m-st" cx="21" cy="500" r="3"/><text class="m-stx" x="30" y="503">PROTOTYPE</text></a><a class="m-node m-node--dev anim-fade" href="#p-pips" data-node="pips" aria-label="Pip’s Table: math and phonics tutor, prototype in labs" style="--d:1.67s"><rect class="m-ping" x="188" y="448" width="166" height="64" rx="11"/><rect class="m-box" x="188" y="448" width="166" height="64" rx="11"/><text class="m-name" x="199" y="472">Pip’s Table</text><text class="m-sub" x="199" y="488">MATH + PHONICS, 5–6</text><circle class="m-st" cx="203" cy="500" r="3"/><text class="m-stx" x="212" y="503">PROTOTYPE · LABS</text></a></g>
+</svg>
+<!--/SYSMAP-NARROW-->
+          </div>
+          <figcaption class="map__foot" id="map-cap">
+            <span class="map__legend" aria-hidden="true">
+              <span class="lg lg--live">Live</span>
+              <span class="lg lg--beta">TestFlight</span>
+              <span class="lg lg--dev">In development · prototype</span>
+            </span>
+            <span class="map__hint">Every product signs in and calls models through Cidadel. Select a product to jump to it.</span>
+          </figcaption>
+        </figure>
+
+        <div class="plat">
+          <article class="plat__card glass rv">
+            <div class="plat__icon plat__icon--id" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p class="mono-k">Identity</p>
+            <h3>His own identity provider</h3>
+            <p>Passkeys, Google, Apple and Facebook sign-in, TOTP and one-time codes. PASETO v4 sessions kept in HttpOnly cookies, with Apple App Attest device binding.</p>
+            <ul class="chips"><li>Passkeys</li><li>PASETO v4</li><li>HttpOnly cookies</li><li>App Attest</li></ul>
+          </article>
+          <article class="plat__card glass rv" style="--i:1">
+            <div class="plat__icon plat__icon--ai" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="mono-k">AI gateway</p>
+            <h3>The Arbiter</h3>
+            <p>His gRPC LLM gateway. Six production products route every model call through it, with per-product failover across Anthropic, OpenAI, Gemini, Grok and a self-hosted open-weight model, and hard daily usage caps.</p>
+            <ul class="chips"><li>gRPC</li><li>Per-product failover</li><li>Daily usage caps</li></ul>
+          </article>
+          <article class="plat__card glass rv" style="--i:2">
+            <div class="plat__icon plat__icon--ops" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p class="mono-k">Operations</p>
+            <h3>Self-hosted, $0&nbsp;CI</h3>
+            <p>Runs on servers he operates at Hetzner and ships through self-hosted GitHub Actions runners, at $0 CI cost.</p>
+            <ul class="chips"><li>Java 25</li><li>Spring Boot 4</li><li>Hetzner</li><li>GitHub Actions</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 09 EXPERIENCE ============================== -->
+    <section class="xp section" id="experience" aria-labelledby="xp-title">
+      <div class="aura" aria-hidden="true">
+        <i class="blob" style="--x:10%;--y:30%;--s:44vw;--c:rgba(91, 108, 255,.24)" data-depth=".2"></i>
+        <i class="blob" style="--x:92%;--y:70%;--s:36vw;--c:rgba(95, 227, 255,.12)" data-depth=".3"></i>
+      </div>
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow"><span class="idx">09</span>Experience</p>
+          <h2 id="xp-title">From mainframes to&nbsp;VP.</h2>
+          <p class="lede">At American Express since 2009, from the Leadership Development Program to Vice President of Engineering, after a General Dynamics university industry project. Independently, he founded Strategiz&nbsp;LLC.</p>
+        </header>
+
+        <ol class="tl" data-scrub="track">
+          <li class="tl__item tl__item--indie">
+            <p class="tl__when"><span class="tl__dot" aria-hidden="true"></span>Independent</p>
+            <article class="tl__card glass rv">
+              <p class="tl__org">Strategiz LLC</p>
+              <h3>Founder &amp; CEO</h3>
+              <ul class="tl__points">
+                <li>Builds and runs AI products end to end. Strategiz LLC is the App Store seller of <b>Strategiz</b>, <b>PointStax</b> and <b>Years Ahead</b>.</li>
+                <li><b>3 App Store launches in 16 weeks</b>, <b>7 production backends</b> live, <b>~14,000 commits</b> in the last 12 months and <b>~54,000 automated tests</b>.</li>
+                <li class="print-only">Outside work, he has built 1,500+ API endpoints and 24 gRPC methods across nine products and the identity and AI platform they share.</li>
+              </ul>
+              <ul class="chips"><li>Cidadel identity + AI platform</li><li>The Arbiter LLM gateway</li><li>Self-hosted · $0 CI</li></ul>
+            </article>
+          </li>
+
+          <li class="tl__item tl__item--now">
+            <p class="tl__when"><span class="tl__dot" aria-hidden="true"></span>Jun 2022 – Present</p>
+            <article class="tl__card glass rv">
+              <p class="tl__org">American Express</p>
+              <h3>Vice President of Engineering, Customer Platform</h3>
+              <ul class="tl__points">
+                <li>Oversees a <b>$35M+ portfolio</b> and <b>150+ engineers, product managers and designers</b>.</li>
+                <li>Owns a platform of <b>1,000+ APIs</b> in front of <b>50,000+</b>, handling <b>4B+ authorization requests a day</b> across public cloud and on-prem.</li>
+                <li>Powers login, sign-up and step-up for <b>200 apps</b>, payment journeys included, at <b>99.999%</b> availability on a Tier&nbsp;0 platform.</li>
+              </ul>
+              <ul class="chips"><li>Edge enforcement</li><li>Serverless functions</li><li>Container-based integration</li><li>REST · SOAP · gRPC</li></ul>
+            </article>
+          </li>
+
+          <li class="tl__item">
+            <p class="tl__when"><span class="tl__dot" aria-hidden="true"></span>Jun 2018 – Jun 2022</p>
+            <article class="tl__card glass rv">
+              <p class="tl__org">American Express</p>
+              <h3>Engineering Director &amp; Staff Architect, Customer 360 &amp; Risk</h3>
+              <ul class="tl__points">
+                <li>Led <b>5 platforms</b> and <b>40+ engineers</b> and contractors.</li>
+                <li>Built the Customer 360 Portal from scratch, Risk’s first One App platform, and scaled it to <b>13,000+ users</b> (Ed Gilligan Award, 2020).</li>
+                <li>Built the company’s first enterprise data-layer function wrapping a GraphQL backend, then delivered <b>16</b> Customer 360 and <b>17</b> third-party data gateway functions powering <b>26 enterprise journeys</b>.</li>
+                <li>Created and open-sourced <b>Synapse</b>.</li>
+              </ul>
+              <ul class="chips"><li>Customer Search on Elasticsearch</li><li>Customer Activity Journal</li><li>Federated Third-Party Data Gateway</li><li>Customer Network Graph</li><li>Docs-as-code platform</li><li>Founded the API Architecture Council</li></ul>
+            </article>
+          </li>
+
+          <li class="tl__item">
+            <p class="tl__when"><span class="tl__dot" aria-hidden="true"></span>Apr 2015 – Jun 2018</p>
+            <article class="tl__card glass rv">
+              <p class="tl__org">American Express</p>
+              <h3>Senior Engineer 1, Credit &amp; Collections</h3>
+              <ul class="tl__points">
+                <li>Built the platform’s first distributed application, and its distributed team, from scratch.</li>
+                <li>Led the mainframe modernization with <b>15+ engineers</b> and decomposed a Java monolith into microservices.</li>
+                <li>Delivered the first REST API, plus <b>7 more</b>, through Apigee on OpenShift.</li>
+              </ul>
+              <ul class="chips"><li>Pioneered innersource</li><li>Red Hat Drools jBPM/BRMS</li><li>CloudBees Jenkins &amp; Atlassian</li></ul>
+            </article>
+          </li>
+
+          <li class="tl__item">
+            <p class="tl__when"><span class="tl__dot" aria-hidden="true"></span>Feb 2011 – Apr 2015</p>
+            <article class="tl__card glass rv">
+              <p class="tl__org">American Express</p>
+              <h3>Developer → Senior Developer → Lead Developer</h3>
+              <ul class="tl__points">
+                <li>Pioneered IMS Open Database and IMS Connect in Java, and delivered the company’s <b>first Java-to-mainframe two-phase commit</b>.</li>
+                <li>His JBoss IMS Connect concept earned a <b>Genius Medal</b> and became a <b>patent</b>.</li>
+                <li>Led and architected a <b>multi-million-dollar initiative</b> exposing IMS and DB2 data to clients through a distributed application.</li>
+                <li>Helped migrate Global New Accounts and World-Wide Credit Collections from IMS/DB2 to Java EE, leading a core team of 8 and co-leading 12, for estimated savings of <b>$2M a year</b>.</li>
+              </ul>
+              <ul class="chips"><li>IBM IMS Labs &amp; Level 2 Support</li><li>Java SOA on z/OS</li><li>Led five .NET &amp; Java apps</li></ul>
+            </article>
+          </li>
+
+          <li class="tl__item tl__item--compact">
+            <p class="tl__when"><span class="tl__dot" aria-hidden="true"></span>Jul 2009 – Jan 2011</p>
+            <article class="tl__card glass rv">
+              <p class="tl__org">American Express</p>
+              <h3>Leadership Development Program</h3>
+              <ul class="tl__points">
+                <li>Rule decision engine used by <b>300+ users</b> globally.</li>
+                <li>Chief programmer on two Demand Management savings, one worth about <b>$75K a year</b>.</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="tl__item tl__item--compact">
+            <p class="tl__when"><span class="tl__dot" aria-hidden="true"></span>Aug 2008 – May 2009</p>
+            <article class="tl__card glass rv">
+              <p class="tl__org">General Dynamics · University of Florida IPPD</p>
+              <h3>University industry project</h3>
+              <ul class="tl__points">
+                <li>PLM and process planning with PTC Windchill, and semi-generative CAD tooling.</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== 10 ARCHITECTURE ============================== -->
+    <section class="arch xpz section" id="architecture" aria-labelledby="arch-title">
+      <div class="aura" aria-hidden="true">
+        <i class="blob" style="--x:16%;--y:14%;--s:50vw;--c:rgba(91, 108, 255,.24)" data-depth=".22"></i>
+        <i class="blob" style="--x:88%;--y:50%;--s:42vw;--c:rgba(95, 227, 255,.12)" data-depth=".32"></i>
+        <i class="blob" style="--x:20%;--y:88%;--s:46vw;--c:rgba(91, 108, 255,.18)" data-depth=".18"></i>
+      </div>
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow"><span class="idx">10</span>Architecture · since 2009</p>
+          <h2 id="arch-title">How he designs <span class="h-accent">systems.</span></h2>
+          <p class="lede">Fifteen-plus years of architecture, from Java on the mainframe to cloud API and identity platforms.</p>
+        </header>
+
+        <div class="xp-group">
+          <h3 class="xp-group__t rv" id="arch-g1"><span class="mono-k">Systems</span></h3>
+          <ul class="xp-rows" aria-labelledby="arch-g1">
+            <li class="xp-row glass rv" id="arch-distributed">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">01</p>
+                <h4 class="xp-row__t">Distributed systems and consistency</h4>
+                <p class="xp-row__f">Systems that stay correct when the network drops or a node fails halfway through.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>The eight fallacies</li>
+                  <li>CAP and PACELC</li>
+                  <li>consistency models</li>
+                  <li>consensus and replication</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> exactly-once side effects without distributed transactions (outbox, compare-and-set claims, idempotency keys) and a Temporal replay check that gates deploys.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in Distributed systems and consistency</span></summary>
+                <ul class="xp-list">
+                  <li><b>Distributed-systems fundamentals</b>: the eight fallacies; crash, omission, Byzantine and gray failures</li>
+                  <li>CAP theorem, and why it is too coarse to design with on its own</li>
+                  <li><b>PACELC</b>: the latency vs consistency choice when nothing is partitioned</li>
+                  <li><b>Consistency models</b>: linearizable, sequential, causal, session guarantees (read-your-writes, monotonic reads), eventual</li>
+                  <li><b>Consensus and leader election</b>: Raft, Paxos, quorums, terms and epochs</li>
+                  <li><b>Replication</b>: single-leader, multi-leader and leaderless; synchronous vs asynchronous; replication-lag anomalies</li>
+                  <li><b>Partitioning and sharding</b>: range vs hash, consistent hashing, rebalancing, hot keys</li>
+                  <li><b>Time and ordering</b>: Lamport, vector and hybrid logical clocks; clock skew</li>
+                  <li>Leases, distributed locks and fencing tokens</li>
+                  <li>Idempotency, so that retries and at-least-once delivery stay safe</li>
+                  <li><b>Coordination avoidance</b>: CRDTs, the CALM theorem, local-first sync</li>
+                  <li><b>Verification</b>: formal specs, deterministic simulation testing, linearizability checks on recorded histories</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> Temporal, gRPC, MongoDB, PostgreSQL, IMS Connect</p>
+              </details>
+            </li>
+            <li class="xp-row glass rv" id="arch-data" style="--i:1">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">02</p>
+                <h4 class="xp-row__t">Data architecture and transactions</h4>
+                <p class="xp-row__f">The store that fits the access pattern, and data that stays correct across systems.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>SQL vs NoSQL</li>
+                  <li>ACID vs BASE</li>
+                  <li>XA vs local transactions</li>
+                  <li>sagas and outbox</li>
+                  <li>CQRS</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> American Express’s first Java-to-mainframe two-phase commit; Java access to IMS databases (<a href="#patents">U.S.&nbsp;patent 10,038,682</a>); Customer Search rebuilt on Elasticsearch.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in Data architecture and transactions</span></summary>
+                <ul class="xp-list">
+                  <li><b>SQL vs NoSQL</b>: choosing by access pattern, transaction scope, joins, consistency, scale and schema evolution</li>
+                  <li>ACID vs BASE</li>
+                  <li><b>Transaction management</b>: local vs global (XA) transactions, two-phase commit, in-doubt and heuristic outcomes</li>
+                  <li><b>CQRS</b>: separate write and read models, materialized views, UX designed for eventual consistency</li>
+                  <li><b>Isolation levels and anomalies</b>: from read committed to serializable; lost updates, write skew; MVCC</li>
+                  <li><b>Locking</b>: pessimistic (SELECT … FOR UPDATE), optimistic (version columns, ETags), deadlocks, hot rows</li>
+                  <li>Sagas with compensating actions; transactional outbox and inbox; the dual-write problem</li>
+                  <li><b>Event sourcing and change data capture</b>: append-only logs, projections, snapshots, event upcasting</li>
+                  <li><b>Data store models and polyglot persistence</b>: relational, document, key-value, wide-column, graph, search, time-series, vector, columnar</li>
+                  <li><b>Data modeling</b>: normalization and deliberate denormalization, aggregate boundaries, keys designed from the queries, bitemporal history</li>
+                  <li><b>Indexing and storage engines</b>: B+tree vs LSM-tree, composite and covering indexes, reading query plans</li>
+                  <li><b>Operating data</b>: zero-downtime schema changes (expand/contract); read replicas, partitioning, sharding; point-in-time recovery, with restores tested</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> PostgreSQL, SQL Server, Oracle, DB2, IMS, MongoDB, Couchbase, Cassandra, DynamoDB, Elasticsearch, Neo4j, pgvector, Qdrant</p>
+              </details>
+            </li>
+            <li class="xp-row glass rv" id="arch-caching" style="--i:2">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">03</p>
+                <h4 class="xp-row__t">Caching</h4>
+                <p class="xp-row__f">Hot data served fast, without stale reads or a stampede when the cache goes cold.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>Caching at every tier, from in-process to CDN</li>
+                  <li>cache-aside, write-through and write-behind</li>
+                  <li>invalidation</li>
+                  <li>stampede protection</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> a two-tier cache on LLM classification; finished AI turns served from cache, with retries attached to the turn in flight.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in Caching</span></summary>
+                <ul class="xp-list">
+                  <li><b>Setting up caching at every tier</b>: in-process, distributed, HTTP, CDN/edge and database</li>
+                  <li><b>Patterns</b>: cache-aside, read-through, write-through, write-behind, write-around, refresh-ahead</li>
+                  <li><b>Eviction and admission</b>: LRU, LFU, TTL, W-TinyLFU</li>
+                  <li>TTLs set by how volatile the data is, with jitter so keys don’t expire together</li>
+                  <li><b>Invalidation</b>: delete-on-write, event-driven or CDC-driven invalidation, versioned keys, tag purge</li>
+                  <li>Cache vs database races, and bypassing the cache for read-your-writes</li>
+                  <li><b>Stampede protection</b>: request coalescing, leases, probabilistic early expiry, stale-while-revalidate</li>
+                  <li>Negative caching, hot keys and oversized values</li>
+                  <li><b>Multi-level caching</b>: an in-process L1 over a distributed L2, with invalidation broadcast</li>
+                  <li>HTTP caching semantics (Cache-Control, ETag, Vary, stale-if-error); CDN cache keys and purges</li>
+                  <li><b>The cache as a critical dependency</b>: fail-open vs fail-closed, capacity for a cold start</li>
+                  <li><b>Cache observability</b>: hit ratio, evictions, key cardinality</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> Redis</p>
+              </details>
+            </li>
+            <li class="xp-row glass rv" id="arch-performance" style="--i:3">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">04</p>
+                <h4 class="xp-row__t">Performance, concurrency and tuning</h4>
+                <p class="xp-row__f">Finding the real bottleneck, and sizing pools to what the downstream can take.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>Thread pools</li>
+                  <li>connection pools</li>
+                  <li>JVM and GC tuning</li>
+                  <li>data structures and complexity</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> thread-pool bulkheads sized per job, per-profile connection pools, and database driver timeouts set below the mobile client’s timeout.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in Performance, concurrency and tuning</span></summary>
+                <ul class="xp-list">
+                  <li><b>Thread pools</b>: sized for CPU-bound vs I/O-bound work, bounded queues, rejection policies, work stealing</li>
+                  <li><b>Connection pools</b>: sized to what the database can take, acquisition timeouts, leak detection, one pool per dependency</li>
+                  <li>Performance tuning, including JVM heap sizing, GC choice (G1, ZGC, Parallel), GC logs and container awareness</li>
+                  <li>Data structures and algorithmic complexity</li>
+                  <li><b>The Java memory model and concurrency primitives</b>: locks, atomics and CAS, volatile and happens-before, immutability</li>
+                  <li><b>Concurrency hazards</b>: race conditions, deadlock, livelock, starvation, false sharing</li>
+                  <li>Asynchronous and reactive I/O and backpressure; virtual threads (capped with semaphores, never pooled); structured concurrency</li>
+                  <li>Latency vs throughput, percentiles and tail latency, Little’s law, the Universal Scalability Law</li>
+                  <li><b>Analysis</b>: the USE and RED methods, golden signals, CPU, allocation and lock profiling with flame graphs</li>
+                  <li><b>Load testing</b>: load, stress, soak and spike tests; avoiding coordinated omission</li>
+                  <li>Capacity planning and back-of-the-envelope estimates for QPS, storage, bandwidth and latency budgets</li>
+                  <li><b>Database performance</b>: query plans, N+1 queries, batching, lock contention</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> Java, Spring Boot, MongoDB, TypeScript</p>
+              </details>
+            </li>
+          </ul>
+        </div>
+
+        <div class="xp-group">
+          <h3 class="xp-group__t rv" id="arch-g2"><span class="mono-k">Structure</span></h3>
+          <ul class="xp-rows" aria-labelledby="arch-g2">
+            <li class="xp-row glass rv xp-row--wide" id="arch-apis">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">05</p>
+                <h4 class="xp-row__t">APIs, messaging and integration</h4>
+                <p class="xp-row__f">Contracts other teams can build on, and the plumbing between systems.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>API platforms and gateways</li>
+                  <li>REST, SOAP, gRPC and GraphQL</li>
+                  <li>event streaming and message queues</li>
+                  <li>contract-first versioning</li>
+                  <li>idempotency keys and rate limits</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> the first REST API through Apigee on OpenShift; the Third-Party Data Gateway, re-architected as a federated platform.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in APIs, messaging and integration</span></summary>
+                <ul class="xp-list">
+                  <li><b>API platforms</b>: gateways, edge enforcement, auth offload, throttling, routing, backends-for-frontends</li>
+                  <li><b>API style selection</b>: REST, SOAP, gRPC, GraphQL, webhooks, server-sent events and WebSockets</li>
+                  <li><b>Contract-first design</b>: OpenAPI, AsyncAPI, Protobuf; linting, code generation, breaking-change checks in CI</li>
+                  <li><b>Versioning and evolution</b>: additive change, tolerant readers, deprecation and sunset windows</li>
+                  <li><b>HTTP semantics</b>: idempotency keys; ETag and If-Match concurrency; Problem Details errors; cursor pagination; long-running operations</li>
+                  <li><b>Rate limiting and quotas</b>: token bucket, GCRA, distributed limits, 429 with Retry-After</li>
+                  <li><b>API security</b>: the OWASP API Top 10, starting with broken object-level authorization</li>
+                  <li><b>API governance</b>: a style guide, a review council, a catalog, consumer-driven contract tests</li>
+                  <li><b>Messaging</b>: queues, topics and partitioned logs; delivery semantics and idempotent consumers; per-key ordering; retries and dead-letter queues; backpressure</li>
+                  <li><b>Event design</b>: commands vs events, thin vs fat events, envelopes with correlation IDs, schema compatibility rules</li>
+                  <li><b>Enterprise Integration Patterns</b>: router, splitter, aggregator, content enricher, claim check, process manager; orchestration vs choreography</li>
+                  <li>Anti-corruption layers; one canonical model vs translation per context; layered system, process and experience APIs</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> REST, SOAP, gRPC, GraphQL, Kafka, RabbitMQ, IBM MQ, Apigee, OpenShift, Spring Boot, Stripe Connect</p>
+              </details>
+            </li>
+            <li class="xp-row glass rv" id="arch-styles" style="--i:1">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">06</p>
+                <h4 class="xp-row__t">Architecture styles, DDD and modernization</h4>
+                <p class="xp-row__f">A shape that fits the team, and legacy modernized without a big-bang rewrite.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>Microservices</li>
+                  <li>mainframe integration</li>
+                  <li>DDD bounded contexts</li>
+                  <li>strangler-fig modernization</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> at American Express, the mainframe modernization he led, a Java monolith decomposed into microservices and a pluggable framework (<a href="#patents">U.S.&nbsp;patent 10,866,787</a>); modular monoliths of 172 and 45 modules in his own products.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in Architecture styles, DDD and modernization</span></summary>
+                <ul class="xp-list">
+                  <li><b>Microservices</b>: one bounded context and one database per service, and knowing what distribution costs</li>
+                  <li><b>Style selection</b>: layered, modular monolith, service-based, event-driven, microkernel/plug-in, pipeline, serverless, space-based</li>
+                  <li><b>Service granularity</b>: what pulls services apart vs what holds them together; the architecture quantum</li>
+                  <li><b>Hexagonal, clean and onion architecture</b>: ports and adapters, dependencies pointing inward</li>
+                  <li><b>DDD strategic design</b>: subdomains, bounded contexts, context maps, event storming</li>
+                  <li><b>DDD tactical design</b>: aggregates and invariants, value objects, domain events, repositories</li>
+                  <li><b>Multi-tenant SaaS</b>: silo, pool and bridge isolation; tenant context; noisy-neighbor controls; control plane vs application plane</li>
+                  <li>Cloud-native and twelve-factor design</li>
+                  <li><b>Anti-patterns</b>: distributed monolith, integration through a shared database, chatty services</li>
+                  <li><b>Mainframe integration</b>: IMS, DB2 and z/OS exposed to distributed applications and APIs</li>
+                  <li><b>Incremental modernization</b>: strangler fig, branch by abstraction, parallel runs with reconciliation, matching the old system’s outcomes rather than every feature</li>
+                  <li><b>Monolith decomposition and data migration</b>: extract by capability, split data ownership, bulk load plus CDC catch-up, rehearsed cutover</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> Java, Spring Boot, z/OS, IMS, DB2, OpenShift, Kubernetes (GKE), Cloud Run, AWS Lambda, Docker, Red Hat Drools jBPM/BRMS</p>
+              </details>
+            </li>
+            <li class="xp-row glass rv" id="arch-patterns" style="--i:2">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">07</p>
+                <h4 class="xp-row__t">Design principles and patterns</h4>
+                <p class="xp-row__f">Code that stays easy to change, with patterns used only where they help.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>SOLID</li>
+                  <li>DRY vs WET</li>
+                  <li>GoF patterns, including eager vs lazy singletons</li>
+                  <li>enterprise application patterns</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> <a href="#recognition">Synapse</a>, created and open-sourced at American Express; in his own products, a single-writer command kernel and adapters, strategies, decorators and circuit breakers in real use.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in Design principles and patterns</span></summary>
+                <ul class="xp-list">
+                  <li><b>Clean code and refactoring</b>: code smells, small functions, names that say what the code does</li>
+                  <li>SOLID</li>
+                  <li><b>DRY vs WET</b>: the rule of three and the cost of the wrong abstraction; KISS and YAGNI</li>
+                  <li><b>Object-oriented fundamentals</b>: abstraction, encapsulation, polymorphism, composition over inheritance</li>
+                  <li><b>GoF creational</b>: factory method, abstract factory, builder, prototype, singleton</li>
+                  <li><b>Singleton done right</b>: eager vs lazy initialization; double-checked locking with volatile; the holder idiom; enum singletons; when a DI-scoped bean is the better choice</li>
+                  <li><b>GoF structural</b>: facade, adapter, decorator, proxy, composite</li>
+                  <li><b>GoF behavioral</b>: strategy, observer, command, template method, chain of responsibility, state</li>
+                  <li><b>Enterprise application patterns</b>: service layer, domain model vs transaction script, repository, data mapper, unit of work, DTO, optimistic offline lock</li>
+                  <li><b>Concurrency and cloud patterns</b>: producer-consumer, read-write lock, reactor; sidecar, ambassador, competing consumers</li>
+                  <li><b>Coupling and cohesion</b>: connascence, GRASP, the Law of Demeter, deep modules</li>
+                  <li><b>Testing that protects the design</b>: TDD, the test pyramid, contract tests, characterization tests for legacy code, architecture rules enforced in CI</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> Java, Spring Boot, TypeScript, Python, Rust, React, React Native/Expo</p>
+              </details>
+            </li>
+          </ul>
+        </div>
+
+        <div class="xp-group">
+          <h3 class="xp-group__t rv" id="arch-g3"><span class="mono-k">Operate and lead</span></h3>
+          <ul class="xp-rows" aria-labelledby="arch-g3">
+            <li class="xp-row glass rv xp-row--wide" id="arch-resilience">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">08</p>
+                <h4 class="xp-row__t">Resilience, reliability and observability</h4>
+                <p class="xp-row__f">Failure designed for up front, measured with SLOs, and visible before users notice.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>Observability and monitoring</li>
+                  <li>SLOs and error budgets</li>
+                  <li>timeouts and retries</li>
+                  <li>circuit breakers and bulkheads</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> self-hosted telemetry on Prometheus, Grafana, Loki and Tempo, with 61 alert rules and a live LLM canary; deploys that prove which build is running.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in Resilience, reliability and observability</span></summary>
+                <ul class="xp-list">
+                  <li><b>Observability</b>: structured logs, metrics, distributed traces and profiles; trace-context propagation; sampling</li>
+                  <li><b>Monitoring</b>: alerts on symptoms, golden signals, synthetic and real-user checks, pages that link to runbooks</li>
+                  <li>SLIs, SLOs and error budgets; multi-window burn-rate alerts; availability math across dependencies</li>
+                  <li>Timeouts, deadline propagation, capped exponential backoff with jitter, retry budgets</li>
+                  <li>Circuit breakers, bulkheads, load shedding, adaptive concurrency limits</li>
+                  <li>Graceful degradation and fallbacks; hard vs soft dependencies; fail-open vs fail-closed</li>
+                  <li>Cascading and metastable failures; queue-based load leveling</li>
+                  <li><b>Blast-radius reduction</b>: cells, shuffle sharding, zonal isolation; static stability; the control plane kept apart from the data plane</li>
+                  <li><b>Redundancy and disaster recovery</b>: active-active and active-passive, RPO and RTO, multi-region data, restore drills</li>
+                  <li><b>Safe change</b>: canaries, staged rollouts, automatic rollback, feature flags</li>
+                  <li>Chaos engineering and game days</li>
+                  <li>Incident command, blameless postmortems, production readiness reviews</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> Prometheus, Grafana, Loki, Tempo, OpenTelemetry, Splunk, Dynatrace, Datadog, Temporal, Docker, GitHub Actions</p>
+              </details>
+            </li>
+            <li class="xp-row glass rv" id="arch-security" style="--i:1">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">09</p>
+                <h4 class="xp-row__t">Security and identity architecture</h4>
+                <p class="xp-row__f">Identity, authorization and data protection designed in from the start.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>Least privilege and defense in depth</li>
+                  <li>threat modeling</li>
+                  <li>OAuth 2.x and OpenID Connect</li>
+                  <li>RBAC, ABAC and relationship-based authorization</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> <a href="#platform">Cidadel</a>, his own identity provider: passkeys, OAuth sign-in, TOTP, PASETO v4 sessions in HttpOnly cookies and Apple App Attest.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in Security and identity architecture</span></summary>
+                <ul class="xp-list">
+                  <li><b>Security design principles</b>: least privilege, defense in depth, secure defaults, fail securely, complete mediation</li>
+                  <li><b>Threat modeling</b>: data flows, trust boundaries, STRIDE, attack trees</li>
+                  <li><b>OAuth 2.x and OpenID Connect</b>: authorization code with PKCE, client credentials, refresh-token rotation, the OAuth security best current practice (RFC 9700)</li>
+                  <li><b>Browser sessions</b>: tokens held by the backend-for-frontend; HttpOnly, Secure and SameSite cookies; CSRF defenses; no tokens in localStorage</li>
+                  <li><b>Token formats and lifecycle</b>: opaque tokens with introspection, JWT, PASETO; key rotation; revocation vs lifetime</li>
+                  <li><b>Authentication</b>: passkeys (WebAuthn), TOTP, one-time codes, step-up, device attestation; NIST SP 800-63-4 assurance levels</li>
+                  <li><b>Federation and provisioning</b>: single sign-on across products, SAML, OIDC federation, SCIM, just-in-time provisioning</li>
+                  <li><b>Authorization architecture</b>: RBAC, ABAC and relationship-based models; object-level checks; policy decision and enforcement points</li>
+                  <li><b>Sender-constrained and delegated tokens</b>: DPoP, mTLS-bound tokens, PAR, token exchange, FAPI 2.0</li>
+                  <li><b>Cryptography and key management</b>: TLS 1.3, envelope encryption, AEAD, field-level encryption, password hashing</li>
+                  <li><b>Supply chain and secure SDLC</b>: SBOMs, build provenance, signing, SAST, DAST, dependency and secret scanning</li>
+                  <li><b>Audit and regulated controls</b>: tamper-evident audit trails; segregation of duties; retention and erasure; PCI DSS, SOX change control, HIPAA</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> PASETO v4, passkeys, TOTP, Apple App Attest, Vault, Landlock, seccomp</p>
+              </details>
+            </li>
+            <li class="xp-row glass rv" id="arch-practice" style="--i:2">
+              <div class="xp-row__head">
+                <p class="xp-row__n" aria-hidden="true">10</p>
+                <h4 class="xp-row__t">Architecture practice and leadership</h4>
+                <p class="xp-row__f">Decisions made explicit and reviewable, and many teams kept heading the same way.</p>
+              </div>
+              <div class="xp-row__body">
+                <ul class="xp-row__c">
+                  <li>Decision records and trade-off analysis</li>
+                  <li>fitness functions</li>
+                  <li>Conway’s law and team design</li>
+                  <li>platform engineering</li>
+                </ul>
+                <p class="xp-row__b"><span class="xp-row__bk">Built:</span> the API Architecture Council he founded and a docs-as-code platform, at American Express; $0 CI on self-hosted runners for his own products.</p>
+              </div>
+              <details class="xp-more">
+                <summary>All 12 concepts<span class="vh"> in Architecture practice and leadership</span></summary>
+                <ul class="xp-list">
+                  <li>Quality attributes and scenarios (ISO/IEC 25010); explicit trade-off analysis; ATAM-style reviews</li>
+                  <li>Architecture decision records and decision logs</li>
+                  <li>C4 diagrams, arc42, and architecture docs as code</li>
+                  <li><b>Evolutionary architecture</b>: fitness functions that guard the qualities the architecture was chosen for</li>
+                  <li><b>Governance</b>: design reviews and RFCs; architecture councils and reference architectures; a tech radar; an exceptions process</li>
+                  <li>Build vs buy vs partner; technology selection and lifecycle; Wardley maps</li>
+                  <li><b>Cost as an architecture quality</b>: unit economics, cost allocation, rightsizing (FinOps)</li>
+                  <li><b>Platform engineering</b>: the platform run as a product; golden paths; CI/CD that builds once and deploys many times; infrastructure as code; containers</li>
+                  <li><b>Socio-technical design</b>: team types and interaction modes, Conway’s law, cognitive load</li>
+                  <li><b>Technical strategy</b>: diagnosis, guiding policy, target and transition architectures, roadmaps</li>
+                  <li><b>Portfolio and budget ownership</b>: business cases, run/grow/transform allocation, vendor and headcount planning</li>
+                  <li><b>Engineering effectiveness and talent</b>: DORA metrics, hiring bar, career ladders, innersource, communities of practice</li>
+                </ul>
+                <p class="xp-tools"><span class="xp-tools__k">Tools he has used here:</span> AWS, GCP, Hetzner, Docker, OpenShift, GitHub Actions, CloudBees Jenkins, Atlassian tooling</p>
+              </details>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Print résumé only: Parts A and B in one line -->
+    <div class="print-only print-areas">
+      <p class="eyebrow">Areas of expertise</p>
+      <p class="print-areas__line">Distributed systems · Transaction design (XA, sagas, CQRS) · API platforms · Identity and security architecture · Resilience and observability · Performance and concurrency · Mainframe modernization · Agentic systems · RAG and GraphRAG · LLM gateways and model routing · Evals and guardrails · AI-native delivery</p>
+    </div>
+
+    <!-- ============================== 11 RECOGNITION ============================== -->
+    <section class="recog section" id="recognition" aria-labelledby="recog-title">
+      <div class="aura" aria-hidden="true">
+        <i class="blob" style="--x:50%;--y:40%;--s:56vw;--c:rgba(95, 227, 255,.16)" data-depth=".22"></i>
+      </div>
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow"><span class="idx">11</span>Recognition</p>
+          <h2 id="recog-title">Recognized for the work.</h2>
+        </header>
+
+        <div class="medals" aria-hidden="true">
+          <div class="px" data-depth="-.08"><span class="coin coin--plat"><b>Platinum</b><small>2019</small></span></div>
+          <div class="px" data-depth=".04"><span class="coin coin--plat"><b>Platinum</b><small>2018</small></span></div>
+          <div class="px" data-depth="-.03"><span class="coin coin--gold"><b>Gold</b><small>2018</small></span></div>
+          <div class="px" data-depth=".07"><span class="coin coin--genius"><b>Genius</b><small>2015</small></span></div>
+        </div>
+
+        <ul class="awards">
+          <li class="award award--feature glass rv">
+            <span class="award__mark" aria-hidden="true">2020</span>
+            <p class="mono-k">2020 · Customer 360</p>
+            <h3>Ed Gilligan Award</h3>
+            <p>For the Customer 360 Portal, built from scratch and scaled to 13,000+ users.</p>
+          </li>
+          <li class="award glass rv" style="--i:1">
+            <p class="mono-k">American Express</p>
+            <h3>Genius Medals</h3>
+            <p>Platinum (2019, 2018), Gold (2018) and a Genius Medal (2015).</p>
+          </li>
+          <li class="award glass rv" style="--i:2">
+            <p class="mono-k">Employee recognition</p>
+            <h3>7+ AET Employee Tribute Awards</h3>
+            <p>Most recently in 2025 and 2026.</p>
+          </li>
+          <li class="award glass rv" style="--i:3">
+            <p class="mono-k">Open source · American Express</p>
+            <h3>Synapse</h3>
+            <p>Lightweight Java/Spring framework modules for building APIs. He is its #1 contributor: 257 of 841 commits.</p>
+            <p class="links"><a class="link-arrow" href="https://github.com/americanexpress/synapse" target="_blank" rel="noopener">github.com/americanexpress/synapse<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== 12 EDUCATION ============================== -->
+    <section class="edu section" id="education" aria-labelledby="edu-title">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow"><span class="idx">12</span>Education</p>
+          <h2 id="edu-title">Education.</h2>
+        </header>
+        <div class="edu__grid">
+          <article class="degree glass rv">
+            <p class="degree__lvl" aria-hidden="true">M.S.</p>
+            <div>
+              <h3>M.S., Computer Science – IT Management</h3>
+              <p class="degree__school">Nova Southeastern University</p>
+              <p class="degree__hon">Magna cum laude</p>
+            </div>
+          </article>
+          <article class="degree glass rv" style="--i:1">
+            <p class="degree__lvl" aria-hidden="true">B.S.</p>
+            <div>
+              <h3>B.S., Computer Engineering</h3>
+              <p class="degree__school">University of Florida</p>
+              <p class="degree__hon">Cum laude · Minor in Sales Engineering</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 13 BEYOND ============================== -->
+    <section class="beyond section" id="beyond" aria-labelledby="beyond-title">
+      <div class="aura" aria-hidden="true">
+        <i class="blob" style="--x:76%;--y:50%;--s:50vw;--c:rgba(91, 108, 255,.20)" data-depth=".24"></i>
+      </div>
+      <div class="wrap beyond__grid">
+        <div class="beyond__copy">
+          <header class="sec-head rv">
+            <p class="eyebrow"><span class="idx">13</span>Beyond the code</p>
+            <h2 id="beyond-title">Hardware first.</h2>
+            <p class="lede">He has been building computers since 2004, starting with custom PCs as a teenager, and later built and ran his own GPU crypto-mining rigs. That hardware-level curiosity carries into how he builds systems.</p>
+          </header>
+          <ul class="facts">
+            <li class="fact glass rv"><b class="fact__big">2004</b><span>Building computers since. Custom PCs as a teenager.</span></li>
+            <li class="fact glass rv" style="--i:1"><b class="fact__big">GPU</b><span>Built and ran his own crypto-mining rigs.</span></li>
+            <li class="fact glass rv" style="--i:2"><b class="fact__big">Web3</b><span>Solidity, EVM and OpenZeppelin.</span></li>
+            <li class="fact glass rv" style="--i:3"><b class="fact__big">EN · ES</b><span>Bilingual: English and Spanish, fluent.</span></li>
+          </ul>
+        </div>
+
+        <div class="rig-stage" aria-hidden="true">
+          <div class="px" data-depth=".08">
+            <div class="rig" data-scrub>
+              <div class="rig__frame">
+                <div class="gpu"><i class="gfan"></i><i class="gfan"></i><span class="gpu__led"></span></div>
+                <div class="gpu"><i class="gfan"></i><i class="gfan"></i><span class="gpu__led"></span></div>
+                <div class="gpu"><i class="gfan"></i><i class="gfan"></i><span class="gpu__led"></span></div>
+                <div class="gpu"><i class="gfan"></i><i class="gfan"></i><span class="gpu__led"></span></div>
+              </div>
+              <div class="rig__shadow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 14 CONTACT ============================== -->
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="aura" aria-hidden="true">
+        <i class="blob blob--drift" style="--x:30%;--y:50%;--s:60vw;--c:rgba(91, 108, 255,.36)" data-depth=".2"></i>
+        <i class="blob blob--drift" style="--x:80%;--y:30%;--s:44vw;--c:rgba(95, 227, 255,.24);--dur:24s" data-depth=".3"></i>
+      </div>
+      <div class="wrap contact__grid">
+        <div class="contact__copy rv">
+          <p class="eyebrow"><span class="idx">14</span>Contact</p>
+          <h2 id="contact-title">Let’s talk.</h2>
+          <p class="lede">Reach him by email, on LinkedIn or on GitHub.</p>
+          <button class="btn btn--primary js-print js-only" type="button"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download résumé</button>
+        </div>
+        <ul class="contact__list rv" style="--i:1">
+          <li>
+            <a class="row glass" data-email href="https://www.linkedin.com/in/gabe-a-jimenez/" target="_blank" rel="noopener">
+              <svg class="row__i" aria-hidden="true"><use href="#i-mail"/></svg>
+              <span class="row__k" data-email-k>Message</span>
+              <span class="row__v" data-email-v>Contact via LinkedIn</span>
+              <svg class="row__go" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="row glass" href="https://www.linkedin.com/in/gabe-a-jimenez/" target="_blank" rel="noopener">
+              <svg class="row__i" aria-hidden="true"><use href="#i-in"/></svg>
+              <span class="row__k">LinkedIn</span>
+              <span class="row__v">linkedin.com/in/gabe-a-jimenez</span>
+              <svg class="row__go" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="row glass" href="https://github.com/cuztomizer" target="_blank" rel="noopener">
+              <svg class="row__i" aria-hidden="true"><use href="#i-gh"/></svg>
+              <span class="row__k">GitHub</span>
+              <span class="row__v">github.com/cuztomizer</span>
+              <svg class="row__go" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="row glass" href="https://patents.justia.com/inventor/gabriel-a-jimenez" target="_blank" rel="noopener">
+              <svg class="row__i" aria-hidden="true"><use href="#i-doc"/></svg>
+              <span class="row__k">Patents</span>
+              <span class="row__v">patents.justia.com/inventor/gabriel-a-jimenez</span>
+              <svg class="row__go" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-bar">
-      <div>© <span id="year">2026</span> Gabriel Antonio Jimenez</div>
-      <div>
-        <a href="https://www.linkedin.com/in/gabe-a-jimenez/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
-        <a href="https://github.com/cuztomizer" rel="noopener noreferrer" target="_blank">GitHub</a>
-      </div>
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p>© <span data-year>2026</span> Gabriel Antonio Jimenez</p>
+      <p class="foot__mono">gabrieljimenez.io</p>
+      <a class="foot__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261201"></script>
 </body>
 </html>
