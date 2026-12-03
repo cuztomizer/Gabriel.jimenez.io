@@ -604,6 +604,8 @@ h2 {
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .tile__num .suf { font-stretch: 100%; font-weight: 500; opacity: .85; margin-left: .04em; }
+.tile--lead .tile__num .suf-word { font-size: .32em; letter-spacing: -.03em; font-weight: 620; white-space: nowrap; }
+.tile--plat .tile__num .suf-word { font-size: .48em; letter-spacing: -.03em; font-weight: 620; white-space: nowrap; }
 .tile__num .pre { font-stretch: 100%; font-weight: 400; opacity: .7; margin-right: .02em; }
 .tile__label { margin-top: 12px; color: var(--ink); font-size: 1rem; font-weight: 500; max-width: 28ch; }
 .tile__meta { margin-top: 6px; color: var(--ink-3); font-size: .9rem; display: flex; align-items: center; gap: 8px; }
