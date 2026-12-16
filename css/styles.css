@@ -605,6 +605,9 @@ h2 {
 }
 .tile__num .suf { font-stretch: 100%; font-weight: 500; opacity: .85; margin-left: .04em; }
 .tile__num .pre { font-stretch: 100%; font-weight: 400; opacity: .7; margin-right: .02em; }
+/* The percent is its own span, so it does not kern against the 9 and the
+   shared suffix margin opens a gap. Flush it to the digits: 99.999% */
+.tile__num .suf--pct { margin-left: 0; }
 .tile__label { margin-top: 12px; color: var(--ink); font-size: 1rem; font-weight: 500; max-width: 28ch; }
 .tile__meta { margin-top: 6px; color: var(--ink-3); font-size: .9rem; display: flex; align-items: center; gap: 8px; }
 .tile__num, .tile__label, .tile__meta, .tile__text { position: relative; z-index: 1; }
