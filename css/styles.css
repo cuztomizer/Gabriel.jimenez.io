@@ -1716,3 +1716,11 @@ h2 {
 }
 
 .tile--plat .tile__num .suf-word { font-size: .48em; letter-spacing: -.03em; font-weight: 620; white-space: nowrap; }
+
+/* Safari hides children with opacity inside a background-clip:text parent; paint prefixes/suffixes with their own clip instead. */
+.tile__num .suf, .tile__num .pre, .tile--lead .tile__num .pre {
+  opacity: 1;
+  background: inherit;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
