@@ -120,7 +120,53 @@
     items.forEach(function (e) { io.observe(e); });
   }
 
-  /* 7 · Counters animate up to the static numbers already in the HTML */
+  function formatNum(n) {
+    return Math.round(n).toLocaleString('en-US');
+  }
+
+  /* Stats that move.
+     Product and App Store counts are the product cards (data-product), so
+     they stay tied to the list the products section renders.
+     Years are full years since July 2009, when he joined American Express.
+     Commits and Synapse numbers are read from data/github-stats.json, which
+     a daily Action fills from the GitHub API. If that file is missing or the
+     request fails, the numbers already in the HTML stay. */
+  function setStat(name, value, text) {
+    var shown = text != null ? text : formatNum(value);
+    $$('[data-stat="' + name + '"]').forEach(function (el) {
+      if (el.hasAttribute('data-count')) el.setAttribute('data-count', String(Math.round(value)));
+      el.textContent = shown;
+    });
+  }
+  function applyLocalStats() {
+    var products = $$('[data-product]').length;
+    var onStore = $$('[data-product][data-app-store]').length;
+    if (products > 0) setStat('products', products);
+    if (onStore > 0) setStat('app-store', onStore);
+    var now = new Date();
+    var years = now.getFullYear() - 2009;
+    if (now.getMonth() < 6) years -= 1;
+    if (years > 0) setStat('years', years);
+  }
+  function applyGithubStats(data) {
+    if (!data || typeof data !== 'object') return;
+    var commits = data.commitsLast12Months;
+    if (typeof commits === 'number' && isFinite(commits) && commits > 0) setStat('commits', commits);
+    var syn = data.synapse;
+    if (!syn || typeof syn !== 'object') return;
+    if (typeof syn.authorCommits === 'number' && syn.authorCommits > 0) setStat('synapse-author', syn.authorCommits);
+    if (typeof syn.totalCommits === 'number' && syn.totalCommits > 0) setStat('synapse-total', syn.totalCommits);
+    if (typeof syn.rank === 'number' && syn.rank > 0) setStat('synapse-rank', syn.rank, '#' + syn.rank);
+  }
+  function loadGithubStats() {
+    if (!win.fetch) return;
+    fetch('data/github-stats.json', { cache: 'no-cache' }).then(function (res) {
+      if (!res.ok) throw new Error('stats');
+      return res.json();
+    }).then(applyGithubStats).catch(function () { /* HTML fallbacks stay */ });
+  }
+
+  /* 7 · Counters animate up to the numbers in the HTML (or just applied). */
   function setupCounters() {
     var items = $$('[data-count]');
     if (!mode.motion || !('IntersectionObserver' in win)) return;
@@ -135,16 +181,18 @@
   }
   function countUp(el) {
     var to = parseFloat(el.getAttribute('data-count'));
-    var finalText = el.textContent;
+    if (!isFinite(to)) return;
     var dur = 1100 + Math.min(600, Math.log(to + 1) * 60);
     var t0 = null;
     function step(now) {
       if (t0 === null) t0 = now;
       var k = clamp((now - t0) / dur, 0, 1);
-      var val = Math.round(to * (1 - Math.pow(1 - k, 4)));
+      var target = parseFloat(el.getAttribute('data-count'));
+      if (!isFinite(target)) target = to;
+      var val = Math.round(target * (1 - Math.pow(1 - k, 4)));
       el.textContent = val.toLocaleString('en-US');
       if (k < 1) win.requestAnimationFrame(step);
-      else el.textContent = finalText;
+      else el.textContent = formatNum(target);
     }
     el.textContent = '0';
     win.requestAnimationFrame(step);
@@ -437,6 +485,8 @@
   }
 
   computeModes();
+  applyLocalStats();
+  loadGithubStats();
   setupReveal();
   setupCounters();
   setupActive();
