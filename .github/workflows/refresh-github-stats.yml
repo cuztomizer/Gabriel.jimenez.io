@@ -1,0 +1,42 @@
+# Daily GitHub API refresh for the commit count and the Synapse contribution
+# numbers. The page reads data/github-stats.json. STATS_GITHUB_TOKEN is a
+# repository secret (a classic PAT for cuztomizer with the repo scope). It is
+# not created here. Without it the job leaves the last JSON in place.
+
+name: Refresh GitHub stats
+
+on:
+  schedule:
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-github-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'cuztomizer/Gabriel.jimenez.io'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect stats from the GitHub API
+        env:
+          STATS_GITHUB_TOKEN: ${{ secrets.STATS_GITHUB_TOKEN }}
+        run: python3 .github/scripts/refresh-github-stats.py
+
+      - name: Commit updated stats
+        run: |
+          if git diff --quiet -- data/github-stats.json; then
+            echo "Stats file unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github-stats.json
+          git commit -m "Update GitHub stats from the API"
+          git push
