@@ -1714,3 +1714,5 @@ h2 {
   .about__bio p + p { display: none !important; }
   .values-title, .values { display: none !important; }
 }
+
+.tile--plat .tile__num .suf-word { font-size: .48em; letter-spacing: -.03em; font-weight: 620; white-space: nowrap; }
